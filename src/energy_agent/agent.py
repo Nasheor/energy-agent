@@ -1,13 +1,20 @@
 """The assistant's tool loop, written out by hand so that the loop and the approval gate are visible.
 
 Each request has ``model``, ``max_tokens`` 4096, ``system`` as a list of two text blocks (the stable
-prefix with one ``cache_control: {"type": "ephemeral"}`` marker, then the session memory), the five
+prefix with one ``cache_control: {"type": "ephemeral"}`` marker, then the session memory as it stood when
+the conversation started), the five
 strict tools, ``tool_choice {"type": "auto"}`` and ``output_config {"effort": "low"}``. There is no
 ``thinking`` parameter (adaptive thinking is the model default) and no ``temperature``. The loop runs
 while ``stop_reason`` is ``tool_use``: every ``tool_use`` block is validated and run, and all results go
 back in one user message. ``pause_turn`` is resent, ``end_turn`` ends the turn, and ``max_tokens``,
 ``refusal`` or any other stop reason ends the turn as failed with the reason logged. ``response.content``
 is appended to the history unchanged. Every call goes through ``costcap.messages_create``.
+
+The history is append-only, because Sonnet 5.5 and Haiku 5.5 bind each thinking block to everything sent
+before it and reject (or silently mis-read) a request whose ``system``, ``tools`` or earlier messages
+changed. So ``system`` and ``tools`` are built once per conversation, and a fact stored with ``remember``
+during the conversation reaches the model in a "Memory update" text block at the start of the next user
+message, where it stays.
 """
 from __future__ import annotations
 
@@ -18,7 +25,7 @@ from typing import Any
 from . import costcap
 from .tools import TOOLS, ToolContext, rows_returned, run_tool
 
-PROMPT_VERSION = "v1"
+PROMPT_VERSION = "v2"  # v2: rule 9 names the memory updates, memory no longer rewritten in system
 MAX_TOKENS = 4096
 EFFORT = "low"
 MAX_CALLS_PER_TURN = 8
@@ -34,7 +41,7 @@ How to work:
 6. The tools cover electricity only: grid import and export, solar generation, house load, battery charge and discharge, EV charging, the cost of the eleven plans and the anomaly rules. If a question needs data the tools do not have (gas, heating oil, weather, single appliances, future bills), say you do not have that data and do not call a tool.
 7. Plan switches. When the user asks to switch plan, call request_tariff_switch straight away (a person approves or declines it later, so do not ask the user to confirm first). Then tell the user the request is awaiting human approval and give the request id. Never say the plan has changed.
 8. When the user asks you to remember or note something, call remember with the fact in one sentence, then confirm briefly.
-9. Facts the user asked you to remember are in the next system block. Use them when they matter, without asking for them again."""
+9. Facts the user asked you to remember are in the next system block (facts from earlier sessions) and in "Memory update" notes at the start of later user messages. Use them when they matter, without asking for them again."""
 
 
 def site_sentence(ctx: ToolContext) -> str:
@@ -89,12 +96,24 @@ class Agent:
         self.turn = 0
         self.recorder = recorder
         self._prefix = stable_prefix(ctx)
+        self._system = [
+            {"type": "text", "text": self._prefix, "cache_control": {"type": "ephemeral"}},
+            {"type": "text", "text": ctx.memory.block()},
+        ]
+        self._facts_sent = ctx.memory.facts()
 
     def system_blocks(self) -> list[dict]:
-        return [
-            {"type": "text", "text": self._prefix, "cache_control": {"type": "ephemeral"}},
-            {"type": "text", "text": self.ctx.memory.block()},
-        ]
+        """The same two blocks on every request of the conversation."""
+        return self._system
+
+    def _user_content(self, text: str) -> str | list[dict]:
+        new = [f for f in self.ctx.memory.facts() if f not in self._facts_sent]
+        if not new:
+            return text
+        self._facts_sent += new
+        lines = [f"- {f}" for f in new]
+        note = "\n".join(["Memory update. Facts the user asked you to remember earlier in this session:", *lines])
+        return [{"type": "text", "text": note}, {"type": "text", "text": text}]
 
     def request_kwargs(self) -> dict:
         return {
@@ -122,7 +141,7 @@ class Agent:
     def ask(self, text: str) -> TurnResult:
         self.turn += 1
         result = TurnResult(turn=self.turn, user=text)
-        self.messages.append({"role": "user", "content": text})
+        self.messages.append({"role": "user", "content": self._user_content(text)})
         t0 = time.perf_counter()
         texts: list[str] = []
         while True:

@@ -56,12 +56,27 @@ def test_memory_block_follows_the_cached_prefix_every_turn(ctx_factory):
         make_message([{"type": "tool_use", "id": "tu_1", "name": "remember", "input": {"fact": "The car battery is 40 kWh."}}], "tool_use"),
         make_message([{"type": "text", "text": "Noted."}], "end_turn"),
         make_message([{"type": "text", "text": "About 6.9 charges."}], "end_turn"),
+        make_message([{"type": "text", "text": "About 7.5 charges."}], "end_turn"),
     ]
     client = FakeClient(responses)
     agent = Agent(client, "claude-sonnet-5-5", ctx, None, "turns")
     agent.ask("Remember my car battery is 40 kWh.")
     agent.ask("How many charges is 274 kWh?")
     reqs = client.messages.requests
+    assert all(r["system"] == reqs[0]["system"] for r in reqs), "system is the same on every request (append-only)"
     assert "none yet" in reqs[0]["system"][1]["text"]
-    assert "40 kWh" in reqs[1]["system"][1]["text"] and "40 kWh" in reqs[2]["system"][1]["text"]
-    assert len({r["system"][0]["text"] for r in reqs}) == 1, "the cached prefix never changes"
+    turn2 = reqs[2]["messages"][-1]["content"]
+    assert turn2[0]["text"].startswith("Memory update") and "40 kWh" in turn2[0]["text"]
+    assert turn2[1]["text"] == "How many charges is 274 kWh?"
+    agent.ask("And 300 kWh?")
+    last = client.messages.requests[-1]["messages"]
+    assert last[-1]["content"] == "And 300 kWh?", "a fact is stated once, then left in place"
+    assert last[4]["content"][0]["text"].startswith("Memory update")
+
+
+def test_memory_from_an_earlier_session_is_in_system(ctx_factory):
+    ctx = ctx_factory(session="carry")
+    ctx.memory.add("We are away every August.")
+    client = FakeClient([make_message([{"type": "text", "text": "ok"}], "end_turn")])
+    Agent(client, "claude-sonnet-5-5", ctx, None, "carry").ask("hi")
+    assert "away every August" in client.messages.requests[0]["system"][1]["text"]

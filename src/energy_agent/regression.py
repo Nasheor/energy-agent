@@ -47,9 +47,12 @@ CASSETTES = ROOT / "cassettes"
 RESULTS = ROOT / "results"
 RUNS = ROOT / "runs"
 TOLERANCE_PCT = 2.0
-# Script version 2 (22 Nov 2026, after Sonnet repeat 1): a02 accepts 2026-09-29 (last day in the data) as well
-# as 2026-09-30 for "September 2026". Version 1 accepted only 2026-09-30.
-SCRIPT_VERSION = 2
+# Script version 2 (22 Nov 2026, after the first Sonnet run): a02 accepts 2026-09-29 (last day in the data) as
+# well as 2026-09-30 for "September 2026". Version 1 accepted only 2026-09-30.
+# Script version 3 (22 Nov 2026, after the first Haiku run): whole number words zero to twenty count as numbers.
+SCRIPT_VERSION = 3
+NUMBER_WORDS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split())}
+WORD_RE = re.compile(r"\b(" + "|".join(NUMBER_WORDS) + r")\b", re.IGNORECASE)
 NUMBER_RE = re.compile(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?")
 REASK_WORDS = ("battery", "capacity", "kwh", "how many", "how much", "size", "ev ")
 
@@ -60,7 +63,11 @@ def load_conversations(path: Path = CONV_DIR) -> list[dict]:
 
 
 def numbers_in(text: str) -> list[float]:
-    return [float(m.group(0).replace(",", "")) for m in NUMBER_RE.finditer(text or "")]
+    """Numbers written in digits, plus the whole number words zero to twenty ("Five were high-import days")."""
+    text = text or ""
+    found = [float(m.group(0).replace(",", "")) for m in NUMBER_RE.finditer(text)]
+    found += [float(NUMBER_WORDS[m.group(0).lower()]) for m in WORD_RE.finditer(text)]
+    return found
 
 
 def has_number(text: str, value: float, tol_pct: float = TOLERANCE_PCT) -> bool:

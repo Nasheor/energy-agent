@@ -104,6 +104,7 @@ def test_recorded_cassette_requests_have_the_shape(repo_root, marts_path):
     out = run_replay(marts_path, write=False)
     n = 0
     for reqs in out["_requests"].values():
+        assert all(r["system"] == reqs[0]["system"] and r["tools"] == reqs[0]["tools"] for r in reqs), "append-only: system and tools never change in a conversation"
         for req in reqs:
             _assert_shape(json.loads(json.dumps(req, default=lambda o: o.model_dump() if hasattr(o, "model_dump") else str(o))))
             n += 1

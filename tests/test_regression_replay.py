@@ -23,6 +23,8 @@ FILL = {"u05_month_load_ev": {"end_date": "2026-09-30", "granularity": "month"},
 
 def test_number_parsing():
     assert numbers_in("You imported 1,234.56 kWh and €41.11, rank 4th, 2026-08-12") == [1234.56, 41.11, 4.0, 2026.0, 8.0, 12.0]
+    assert numbers_in("Five were high-import days, one gap") == [5.0, 1.0]
+    assert not has_number("seventeen days", 5)
     assert has_number("about 33.72 kWh", 33.7208)
     assert not has_number("about 34 kWh", 33.0)
     assert has_number("a saving of €2.05", 2.0471)
