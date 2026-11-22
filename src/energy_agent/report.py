@@ -7,6 +7,7 @@ the medians and 95th percentiles per model over its live repeats with the spend 
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -181,7 +182,7 @@ def write_demo(replay: dict) -> None:
             for call in t["tool_calls"]:
                 args = ", ".join(f"{k}={v}" for k, v in call["input"].items())
                 out += [f"*Tool:* `{call['name']}({args})`, {call['rows']} rows" + (", error" if call["is_error"] else ""), ""]
-            out += ["**Assistant:** " + t["text"].replace(";", ",").replace("\n", "\n\n"), ""]
+            out += ["**Assistant:** " + re.sub(r"\n+", "\n\n", t["text"].replace(";", ",").strip()), ""]
         for s in c["state"]:
             if s["kind"] in ("apply", "tariff_key_after", "source_unchanged"):
                 out += [f"*Operator check:* {s['kind']} {s.get('label')} {s.get('actual', '')}, {'ok' if s['ok'] else 'not ok'}".rstrip(), ""]

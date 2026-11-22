@@ -1,0 +1,6 @@
+{
+ "smoke_ok": "yes",
+ "replay_passed": 20,
+ "conversations": 20,
+ "rows_in_table": 7
+}

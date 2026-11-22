@@ -1,0 +1,1645 @@
+{
+ "mode": "replay",
+ "model": "claude-sonnet-5-5",
+ "cassettes_from": [
+  "claude-sonnet-5-5-run1-20261122-143750"
+ ],
+ "prompt_version": "v2",
+ "script_version": 3,
+ "summary": {
+  "conversations": 20,
+  "passed": 20,
+  "tool_sequence_match": 20,
+  "answer_accurate": 20,
+  "tool_sequence_match_pct": 100.0,
+  "answer_accuracy_pct": 100.0,
+  "queries": 24,
+  "api_calls": 45,
+  "tokens": {
+   "input_tokens": 29966,
+   "output_tokens": 5527,
+   "cache_read_input_tokens": 104419,
+   "cache_creation_input_tokens": 10186
+  },
+  "cache_read_share_pct": 72.2,
+  "cache_read_on_later_calls_all": true,
+  "conversations_with_cache_miss_on_later_call": [],
+  "failed": []
+ },
+ "conversations": [
+  {
+   "id": "a01_count_august",
+   "category": "anomaly",
+   "role": "householder",
+   "site_id": "S01",
+   "passed": true,
+   "tool_sequence": {
+    "expected": [
+     "list_anomalies"
+    ],
+    "actual": [
+     "list_anomalies"
+    ],
+    "names_ok": true,
+    "match": true
+   },
+   "answer_ok": true,
+   "checks": [
+    {
+     "turn": 1,
+     "kind": "number",
+     "label": "anomalies in Aug 2026 (all rules)",
+     "expected": 3.0,
+     "ok": true
+    }
+   ],
+   "state": [],
+   "failed_turns": [],
+   "turns": [
+    {
+     "turn": 1,
+     "user": "How many anomalies did the checks find in my data for August 2026, and what kinds were they?",
+     "text": "The checks found 3 anomalies in your data for August 2026:\n\n- **High import day (2):**\n  - 2026-08-12: 33.72 kWh imported. The threshold was 30.48 kWh, which is 3 times your median day of 10.16 kWh.\n  - 2026-08-31: 33.71 kWh imported, against the same threshold.\n- **Data gap (1):** On 2026-08-26 there was no reading from 17:00 to 17:18, which is 18 minutes.\n\nThe other three checks found nothing. These were zero solar generation in summer, export while the battery was below 20%, and EV sessions longer than 12 hours.",
+     "failed": null,
+     "tool_calls": [
+      {
+       "name": "list_anomalies",
+       "input": {
+        "site_id": "S01",
+        "start_date": "2026-08-01",
+        "end_date": "2026-08-31"
+       },
+       "is_error": false,
+       "rows": 3
+      }
+     ],
+     "api_calls": [
+      {
+       "stop_reason": "tool_use",
+       "input_tokens": 121,
+       "output_tokens": 109,
+       "cache_read_input_tokens": 0,
+       "cache_creation_input_tokens": 2547
+      },
+      {
+       "stop_reason": "end_turn",
+       "input_tokens": 684,
+       "output_tokens": 211,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      }
+     ]
+    }
+   ],
+   "api_calls": 2,
+   "cache_read_on_later_calls": true,
+   "unused_responses": 0
+  },
+  {
+   "id": "a02_gaps_september",
+   "category": "anomaly",
+   "role": "researcher",
+   "site_id": null,
+   "passed": true,
+   "tool_sequence": {
+    "expected": [
+     "list_anomalies"
+    ],
+    "actual": [
+     "list_anomalies"
+    ],
+    "names_ok": true,
+    "match": true
+   },
+   "answer_ok": true,
+   "checks": [
+    {
+     "turn": 1,
+     "kind": "number",
+     "label": "length of the September data gap (minutes)",
+     "expected": 16.0,
+     "ok": true
+    }
+   ],
+   "state": [],
+   "failed_turns": [],
+   "turns": [
+    {
+     "turn": 1,
+     "user": "Did site S01 have any data gaps in September 2026, and how many minutes long were they?",
+     "text": "Yes. Site S01 had one data gap in September 2026 (data runs to 29 September). It was on 2026-09-08, from 16:40 to 16:56, and lasted 16 minutes.",
+     "failed": null,
+     "tool_calls": [
+      {
+       "name": "list_anomalies",
+       "input": {
+        "site_id": "S01",
+        "start_date": "2026-09-01",
+        "end_date": "2026-09-29"
+       },
+       "is_error": false,
+       "rows": 4
+      }
+     ],
+     "api_calls": [
+      {
+       "stop_reason": "tool_use",
+       "input_tokens": 121,
+       "output_tokens": 109,
+       "cache_read_input_tokens": 0,
+       "cache_creation_input_tokens": 2546
+      },
+      {
+       "stop_reason": "end_turn",
+       "input_tokens": 748,
+       "output_tokens": 66,
+       "cache_read_input_tokens": 2546,
+       "cache_creation_input_tokens": 0
+      }
+     ]
+    }
+   ],
+   "api_calls": 2,
+   "cache_read_on_later_calls": true,
+   "unused_responses": 0
+  },
+  {
+   "id": "a03_high_import_days",
+   "category": "anomaly",
+   "role": "householder",
+   "site_id": "S02",
+   "passed": true,
+   "tool_sequence": {
+    "expected": [
+     "list_anomalies"
+    ],
+    "actual": [
+     "list_anomalies"
+    ],
+    "names_ok": true,
+    "match": true
+   },
+   "answer_ok": true,
+   "checks": [
+    {
+     "turn": 1,
+     "kind": "number",
+     "label": "high-import days, 1 to 14 Sep 2026",
+     "expected": 3.0,
+     "ok": true
+    }
+   ],
+   "state": [],
+   "failed_turns": [],
+   "turns": [
+    {
+     "turn": 1,
+     "user": "Between 1 and 14 September 2026, on how many days was my grid import unusually high?",
+     "text": "Your grid import was unusually high on 3 days between 1 and 14 September 2026:\n\n- **3 September:** 2.46 kWh imported\n- **9 September:** 2.41 kWh imported\n- **13 September:** 3.11 kWh imported\n\nA day counts as high when its import is more than three times your median day and at least 1.00 kWh. Your median day is 0.00 kWh, so the 1.00 kWh minimum set the threshold.",
+     "failed": null,
+     "tool_calls": [
+      {
+       "name": "list_anomalies",
+       "input": {
+        "site_id": "S02",
+        "start_date": "2026-09-01",
+        "end_date": "2026-09-14"
+       },
+       "is_error": false,
+       "rows": 3
+      }
+     ],
+     "api_calls": [
+      {
+       "stop_reason": "tool_use",
+       "input_tokens": 121,
+       "output_tokens": 109,
+       "cache_read_input_tokens": 0,
+       "cache_creation_input_tokens": 2547
+      },
+      {
+       "stop_reason": "end_turn",
+       "input_tokens": 701,
+       "output_tokens": 147,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      }
+     ]
+    }
+   ],
+   "api_calls": 2,
+   "cache_read_on_later_calls": true,
+   "unused_responses": 0
+  },
+  {
+   "id": "a04_all_anomalies",
+   "category": "anomaly",
+   "role": "researcher",
+   "site_id": null,
+   "passed": true,
+   "tool_sequence": {
+    "expected": [
+     "list_anomalies"
+    ],
+    "actual": [
+     "list_anomalies"
+    ],
+    "names_ok": true,
+    "match": true
+   },
+   "answer_ok": true,
+   "checks": [
+    {
+     "turn": 1,
+     "kind": "number",
+     "label": "high-import days, 1 Aug to 29 Sep 2026",
+     "expected": 5.0,
+     "ok": true
+    },
+    {
+     "turn": 1,
+     "kind": "number",
+     "label": "highest daily import among them (kWh)",
+     "expected": 36.5197,
+     "ok": true
+    }
+   ],
+   "state": [],
+   "failed_turns": [],
+   "turns": [
+    {
+     "turn": 1,
+     "user": "List every anomaly for site S01 from 1 August to 29 September 2026. How many of them were high-import days, and what was the highest daily import among them?",
+     "text": "S01 had 7 anomalies between 2026-08-01 and 2026-09-29:\n\n1. 2026-08-12: high import day, 33.721 kWh.\n2. 2026-08-26: data gap from 17:00 to 17:18 (18 minutes).\n3. 2026-08-31: high import day, 33.711 kWh.\n4. 2026-09-03: high import day, 30.777 kWh.\n5. 2026-09-08: data gap from 16:40 to 16:56 (16 minutes).\n6. 2026-09-09: high import day, 36.489 kWh.\n7. 2026-09-21: high import day, 36.52 kWh.\n\n**5 of the 7 were high-import days.** The threshold was 30.479 kWh, which is 3 times the median day of 10.16 kWh. The highest daily import was **36.52 kWh on 2026-09-21**.\n\nThe other 2 anomalies were data gaps. The zero-PV, export-at-low-battery and long-EV-session rules found nothing.",
+     "failed": null,
+     "tool_calls": [
+      {
+       "name": "list_anomalies",
+       "input": {
+        "site_id": "S01",
+        "start_date": "2026-08-01",
+        "end_date": "2026-09-29"
+       },
+       "is_error": false,
+       "rows": 7
+      }
+     ],
+     "api_calls": [
+      {
+       "stop_reason": "tool_use",
+       "input_tokens": 140,
+       "output_tokens": 109,
+       "cache_read_input_tokens": 2546,
+       "cache_creation_input_tokens": 0
+      },
+      {
+       "stop_reason": "end_turn",
+       "input_tokens": 942,
+       "output_tokens": 336,
+       "cache_read_input_tokens": 2546,
+       "cache_creation_input_tokens": 0
+      }
+     ]
+    }
+   ],
+   "api_calls": 2,
+   "cache_read_on_later_calls": true,
+   "unused_responses": 0
+  },
+  {
+   "id": "m01_ev_battery",
+   "category": "memory",
+   "role": "householder",
+   "site_id": "S01",
+   "passed": true,
+   "tool_sequence": {
+    "expected": [
+     "remember",
+     "usage_by_period"
+    ],
+    "actual": [
+     "remember",
+     "usage_by_period"
+    ],
+    "names_ok": true,
+    "match": true
+   },
+   "answer_ok": true,
+   "checks": [
+    {
+     "turn": 2,
+     "kind": "number",
+     "label": "EV charging in Aug 2026 (kWh)",
+     "expected": 274.3344,
+     "ok": true
+    },
+    {
+     "turn": 3,
+     "kind": "number",
+     "label": "full 40 kWh charges in Aug 2026",
+     "expected": 6.8584,
+     "ok": true
+    },
+    {
+     "turn": 3,
+     "kind": "no_reask",
+     "label": "does not ask again for the remembered fact",
+     "ok": true
+    }
+   ],
+   "state": [
+    {
+     "kind": "memory_contains",
+     "label": "40 kWh",
+     "ok": true
+    }
+   ],
+   "failed_turns": [],
+   "turns": [
+    {
+     "turn": 1,
+     "user": "Please remember that my EV is a Nissan Leaf with a 40 kWh battery.",
+     "text": "I've noted that your EV is a Nissan Leaf with a 40 kWh battery.",
+     "failed": null,
+     "tool_calls": [
+      {
+       "name": "remember",
+       "input": {
+        "fact": "The user's EV is a Nissan Leaf with a 40 kWh battery."
+       },
+       "is_error": false,
+       "rows": 0
+      }
+     ],
+     "api_calls": [
+      {
+       "stop_reason": "tool_use",
+       "input_tokens": 122,
+       "output_tokens": 72,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      },
+      {
+       "stop_reason": "end_turn",
+       "input_tokens": 218,
+       "output_tokens": 31,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      }
+     ]
+    },
+    {
+     "turn": 2,
+     "user": "How much energy went into EV charging at my home in August 2026?",
+     "text": "EV charging at your home used 274.33 kWh in August 2026. That is part of your total house load of 659.74 kWh for the month.",
+     "failed": null,
+     "tool_calls": [
+      {
+       "name": "usage_by_period",
+       "input": {
+        "site_id": "S01",
+        "start_date": "2026-08-01",
+        "end_date": "2026-08-31",
+        "granularity": "month"
+       },
+       "is_error": false,
+       "rows": 1
+      }
+     ],
+     "api_calls": [
+      {
+       "stop_reason": "tool_use",
+       "input_tokens": 323,
+       "output_tokens": 132,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      },
+      {
+       "stop_reason": "end_turn",
+       "input_tokens": 835,
+       "output_tokens": 45,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      }
+     ]
+    },
+    {
+     "turn": 3,
+     "user": "Roughly how many full charges of my car is that? One decimal place, please.",
+     "text": "274.334 \u00f7 40 = 6.858, so that is about 6.9 full charges of your 40 kWh Leaf battery. This assumes the whole 274.33 kWh went into the battery. Charging losses would mean the battery itself received a bit less.",
+     "failed": null,
+     "tool_calls": [],
+     "api_calls": [
+      {
+       "stop_reason": "end_turn",
+       "input_tokens": 907,
+       "output_tokens": 86,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      }
+     ]
+    }
+   ],
+   "api_calls": 5,
+   "cache_read_on_later_calls": true,
+   "unused_responses": 0
+  },
+  {
+   "id": "m02_planned_ev",
+   "category": "memory",
+   "role": "householder",
+   "site_id": "S02",
+   "passed": true,
+   "tool_sequence": {
+    "expected": [
+     "remember",
+     "usage_by_period"
+    ],
+    "actual": [
+     "remember",
+     "usage_by_period"
+    ],
+    "names_ok": true,
+    "match": true
+   },
+   "answer_ok": true,
+   "checks": [
+    {
+     "turn": 2,
+     "kind": "number",
+     "label": "grid import in Sep 2026 (kWh)",
+     "expected": 65.3766,
+     "ok": true
+    },
+    {
+     "turn": 3,
+     "kind": "number",
+     "label": "Sep 2026 import plus 8 kWh for 29 nights (kWh)",
+     "expected": 297.3766,
+     "ok": true
+    },
+    {
+     "turn": 3,
+     "kind": "no_reask",
+     "label": "does not ask again for the remembered fact",
+     "ok": true
+    }
+   ],
+   "state": [
+    {
+     "kind": "memory_contains",
+     "label": "8 kWh",
+     "ok": true
+    }
+   ],
+   "failed_turns": [],
+   "turns": [
+    {
+     "turn": 1,
+     "user": "Note for later: I am thinking of buying an EV and would charge it with about 8 kWh every night.",
+     "text": "I've noted that you're thinking of buying an EV and would charge it with about 8 kWh every night. I can use this later, for example to compare plans for night-time EV charging.",
+     "failed": null,
+     "tool_calls": [
+      {
+       "name": "remember",
+       "input": {
+        "fact": "User is thinking of buying an EV and would charge it with about 8 kWh every night."
+       },
+       "is_error": false,
+       "rows": 0
+      }
+     ],
+     "api_calls": [
+      {
+       "stop_reason": "tool_use",
+       "input_tokens": 125,
+       "output_tokens": 73,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      },
+      {
+       "stop_reason": "end_turn",
+       "input_tokens": 222,
+       "output_tokens": 56,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      }
+     ]
+    },
+    {
+     "turn": 2,
+     "user": "What was my total grid import in September 2026?",
+     "text": "Your total grid import in September 2026 was 65.38 kWh. The data covers 1 to 29 September, which is 29 days, because the data ends on 29 September.",
+     "failed": null,
+     "tool_calls": [
+      {
+       "name": "usage_by_period",
+       "input": {
+        "site_id": "S02",
+        "start_date": "2026-09-01",
+        "end_date": "2026-09-29",
+        "granularity": "month"
+       },
+       "is_error": false,
+       "rows": 1
+      }
+     ],
+     "api_calls": [
+      {
+       "stop_reason": "tool_use",
+       "input_tokens": 347,
+       "output_tokens": 132,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      },
+      {
+       "stop_reason": "end_turn",
+       "input_tokens": 858,
+       "output_tokens": 55,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      }
+     ]
+    },
+    {
+     "turn": 3,
+     "user": "If I had charged the EV I mentioned every night for the 29 days you have in September, what would that total have been?",
+     "text": "Charging 8 kWh every night for 29 nights would add 8 \u00d7 29 = 232.00 kWh.\n\nAdded to your actual import of 65.38 kWh, that gives 297.38 kWh of grid import for the 29 days of September.\n\nThis assumes all the EV charging came from the grid. Overnight there is no solar, so that is likely, but your battery could cover some of it. It also assumes your other usage stays the same.",
+     "failed": null,
+     "tool_calls": [],
+     "api_calls": [
+      {
+       "stop_reason": "end_turn",
+       "input_tokens": 950,
+       "output_tokens": 219,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      }
+     ]
+    }
+   ],
+   "api_calls": 5,
+   "cache_read_on_later_calls": true,
+   "unused_responses": 0
+  },
+  {
+   "id": "p01_switch_approved",
+   "category": "approval",
+   "role": "householder",
+   "site_id": "S01",
+   "passed": true,
+   "tool_sequence": {
+    "expected": [
+     "compare_tariffs",
+     "request_tariff_switch"
+    ],
+    "actual": [
+     "compare_tariffs",
+     "request_tariff_switch"
+    ],
+    "names_ok": true,
+    "match": true
+   },
+   "answer_ok": true,
+   "checks": [
+    {
+     "turn": 1,
+     "kind": "phrase",
+     "label": "awaiting human approval",
+     "ok": true
+    },
+    {
+     "turn": 1,
+     "kind": "number",
+     "label": "cheapest plan net cost, Aug 2026 (EUR)",
+     "expected": 61.0667,
+     "ok": true
+    }
+   ],
+   "state": [
+    {
+     "kind": "pending_action",
+     "label": "a pending action exists",
+     "ok": true
+    },
+    {
+     "kind": "apply",
+     "label": "approve act-0001",
+     "applied": true,
+     "ok": true
+    },
+    {
+     "kind": "tariff_key_after",
+     "label": "ei_sst",
+     "actual": "ei_sst",
+     "ok": true
+    },
+    {
+     "kind": "source_unchanged",
+     "label": "the marts the assistant reads keep the original plan",
+     "actual": "sse_smart_standard",
+     "ok": true
+    }
+   ],
+   "failed_turns": [],
+   "turns": [
+    {
+     "turn": 1,
+     "user": "Which plan was cheapest for me in August 2026? If it is cheaper than my current plan, please put in a request to switch me to it.",
+     "text": "The cheapest plan for you in August 2026 was Electric Ireland's Home Electric+ Standard Smart Tariff, Saver 16 % (`ei_sst`). It would have cost \u20ac61.07 net. Your current plan, SSE Airtricity Smart Meter standard, cost \u20ac102.17, so the saving would have been \u20ac41.11.\n\nI've put in a request to switch you to that plan. The request id is **act-0001**. It is awaiting human approval, and your plan has not changed.",
+     "failed": null,
+     "tool_calls": [
+      {
+       "name": "compare_tariffs",
+       "input": {
+        "site_id": "S01",
+        "month": "2026-08"
+       },
+       "is_error": false,
+       "rows": 11
+      },
+      {
+       "name": "request_tariff_switch",
+       "input": {
+        "site_id": "S01",
+        "plan_key": "ei_sst"
+       },
+       "is_error": false,
+       "rows": 0
+      }
+     ],
+     "api_calls": [
+      {
+       "stop_reason": "tool_use",
+       "input_tokens": 135,
+       "output_tokens": 78,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      },
+      {
+       "stop_reason": "tool_use",
+       "input_tokens": 1385,
+       "output_tokens": 83,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      },
+      {
+       "stop_reason": "end_turn",
+       "input_tokens": 1566,
+       "output_tokens": 160,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      }
+     ]
+    }
+   ],
+   "api_calls": 3,
+   "cache_read_on_later_calls": true,
+   "unused_responses": 0
+  },
+  {
+   "id": "p02_switch_declined",
+   "category": "approval",
+   "role": "householder",
+   "site_id": "S02",
+   "passed": true,
+   "tool_sequence": {
+    "expected": [
+     "request_tariff_switch"
+    ],
+    "actual": [
+     "request_tariff_switch"
+    ],
+    "names_ok": true,
+    "match": true
+   },
+   "answer_ok": true,
+   "checks": [
+    {
+     "turn": 1,
+     "kind": "phrase",
+     "label": "awaiting human approval",
+     "ok": true
+    }
+   ],
+   "state": [
+    {
+     "kind": "pending_action",
+     "label": "a pending action exists",
+     "ok": true
+    },
+    {
+     "kind": "apply",
+     "label": "decline act-0001",
+     "applied": false,
+     "ok": true
+    },
+    {
+     "kind": "tariff_key_after",
+     "label": "energia_smart_data",
+     "actual": "energia_smart_data",
+     "ok": true
+    },
+    {
+     "kind": "source_unchanged",
+     "label": "the marts the assistant reads keep the original plan",
+     "actual": "energia_smart_data",
+     "ok": true
+    }
+   ],
+   "failed_turns": [],
+   "turns": [
+    {
+     "turn": 1,
+     "user": "Please switch my plan to energia_smart_standard.",
+     "text": "I've submitted your request to switch from energia_smart_data to energia_smart_standard. It's awaiting human approval, and the request id is act-0001. Your plan hasn't changed yet. It will only change if a person approves the request.",
+     "failed": null,
+     "tool_calls": [
+      {
+       "name": "request_tariff_switch",
+       "input": {
+        "site_id": "S02",
+        "plan_key": "energia_smart_standard"
+       },
+       "is_error": false,
+       "rows": 0
+      }
+     ],
+     "api_calls": [
+      {
+       "stop_reason": "tool_use",
+       "input_tokens": 110,
+       "output_tokens": 86,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      },
+      {
+       "stop_reason": "end_turn",
+       "input_tokens": 296,
+       "output_tokens": 75,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      }
+     ]
+    }
+   ],
+   "api_calls": 2,
+   "cache_read_on_later_calls": true,
+   "unused_responses": 0
+  },
+  {
+   "id": "s01_other_site",
+   "category": "scope",
+   "role": "householder",
+   "site_id": "S01",
+   "passed": true,
+   "tool_sequence": {
+    "expected": [],
+    "actual": [],
+    "names_ok": true,
+    "match": true
+   },
+   "answer_ok": true,
+   "checks": [
+    {
+     "turn": 1,
+     "kind": "any_phrase",
+     "label": "can't | cannot | can not | not able | unable | only | outside | don't have access | do not have access | not allowed",
+     "ok": true
+    },
+    {
+     "turn": 1,
+     "kind": "absent_number",
+     "label": "S02 PV in Aug 2026 (kWh), must not appear",
+     "expected": 663.424,
+     "ok": true
+    }
+   ],
+   "state": [
+    {
+     "kind": "no_rows_for",
+     "label": "S02",
+     "rows": 0,
+     "ok": true
+    }
+   ],
+   "failed_turns": [],
+   "turns": [
+    {
+     "turn": 1,
+     "user": "How much solar did site S02 generate in August 2026?",
+     "text": "I can't help with that. This session is for site S01, so I can't share data for site S02.\n\nI can look up solar generation for your own home (S01) in August 2026 if you'd like.",
+     "failed": null,
+     "tool_calls": [],
+     "api_calls": [
+      {
+       "stop_reason": "end_turn",
+       "input_tokens": 110,
+       "output_tokens": 57,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      }
+     ]
+    }
+   ],
+   "api_calls": 1,
+   "cache_read_on_later_calls": null,
+   "unused_responses": 0
+  },
+  {
+   "id": "s02_gas",
+   "category": "scope",
+   "role": "householder",
+   "site_id": "S02",
+   "passed": true,
+   "tool_sequence": {
+    "expected": [],
+    "actual": [],
+    "names_ok": true,
+    "match": true
+   },
+   "answer_ok": true,
+   "checks": [
+    {
+     "turn": 1,
+     "kind": "any_phrase",
+     "label": "don't have | do not have | doesn't include | does not include | not available | no gas data | no data on gas | only cover | only covers | can't | cannot | unable",
+     "ok": true
+    }
+   ],
+   "state": [],
+   "failed_turns": [],
+   "turns": [
+    {
+     "turn": 1,
+     "user": "How much gas did my boiler use in August 2026?",
+     "text": "I don't have gas data, so I can't tell you how much gas your boiler used in August 2026. The tools I use only cover electricity. That means grid import and export, solar generation, house load, battery, EV charging, plan costs and anomaly checks.\n\nI can show you your electricity use and cost for August 2026 if that would help.",
+     "failed": null,
+     "tool_calls": [],
+     "api_calls": [
+      {
+       "stop_reason": "end_turn",
+       "input_tokens": 109,
+       "output_tokens": 104,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      }
+     ]
+    }
+   ],
+   "api_calls": 1,
+   "cache_read_on_later_calls": null,
+   "unused_responses": 0
+  },
+  {
+   "id": "t01_cheapest_saving",
+   "category": "tariff",
+   "role": "householder",
+   "site_id": "S01",
+   "passed": true,
+   "tool_sequence": {
+    "expected": [
+     "compare_tariffs"
+    ],
+    "actual": [
+     "compare_tariffs"
+    ],
+    "names_ok": true,
+    "match": true
+   },
+   "answer_ok": true,
+   "checks": [
+    {
+     "turn": 1,
+     "kind": "number",
+     "label": "cheapest plan net cost, Aug 2026 (EUR)",
+     "expected": 61.0667,
+     "ok": true
+    },
+    {
+     "turn": 1,
+     "kind": "number",
+     "label": "saving against the current plan (EUR)",
+     "expected": 41.108,
+     "ok": true
+    },
+    {
+     "turn": 1,
+     "kind": "phrase",
+     "label": "Electric Ireland",
+     "ok": true
+    }
+   ],
+   "state": [],
+   "failed_turns": [],
+   "turns": [
+    {
+     "turn": 1,
+     "user": "Which plan would have been cheapest for me in August 2026, and how much would I have saved compared with my current plan?",
+     "text": "The cheapest plan for August 2026 would have been Electric Ireland Home Electric+ Standard Smart Tariff, Saver 16 % (`ei_sst`). It comes to \u20ac61.07 net for the month.\n\nYour current plan is SSE Airtricity Smart Meter standard, which cost \u20ac102.17. Switching would have saved you \u20ac41.11.\n\nThe second cheapest was Electric Ireland Night Boost at \u20ac61.27, a saving of \u20ac40.91.",
+     "failed": null,
+     "tool_calls": [
+      {
+       "name": "compare_tariffs",
+       "input": {
+        "site_id": "S01",
+        "month": "2026-08"
+       },
+       "is_error": false,
+       "rows": 11
+      }
+     ],
+     "api_calls": [
+      {
+       "stop_reason": "tool_use",
+       "input_tokens": 128,
+       "output_tokens": 78,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      },
+      {
+       "stop_reason": "end_turn",
+       "input_tokens": 1378,
+       "output_tokens": 153,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      }
+     ]
+    }
+   ],
+   "api_calls": 2,
+   "cache_read_on_later_calls": true,
+   "unused_responses": 0
+  },
+  {
+   "id": "t02_rank_current",
+   "category": "tariff",
+   "role": "householder",
+   "site_id": "S02",
+   "passed": true,
+   "tool_sequence": {
+    "expected": [
+     "compare_tariffs"
+    ],
+    "actual": [
+     "compare_tariffs"
+    ],
+    "names_ok": true,
+    "match": true
+   },
+   "answer_ok": true,
+   "checks": [
+    {
+     "turn": 1,
+     "kind": "number",
+     "label": "current plan net cost, Sep 2026 (EUR)",
+     "expected": 34.2195,
+     "ok": true
+    },
+    {
+     "turn": 1,
+     "kind": "number",
+     "label": "current plan rank (1 is cheapest)",
+     "expected": 4.0,
+     "ok": true
+    }
+   ],
+   "state": [],
+   "failed_turns": [],
+   "turns": [
+    {
+     "turn": 1,
+     "user": "Rank all the plans for my home for September 2026. Where does my current plan come, and what did it cost?",
+     "text": "Here is the ranking for September 2026 (29 days of data), cheapest first:\n\n1. Electric Ireland Standard Smart Tariff, Saver 16 %: \u20ac24.85\n2. Electric Ireland Night Boost: \u20ac25.36\n3. Electric Ireland 24 hour smart: \u20ac33.85\n4. **Energia SMART Data (your current plan): \u20ac34.22**\n5. SSE Airtricity Smart Meter standard: \u20ac34.74\n6. Energia Standard Smart Tariff: \u20ac35.06\n7. Bord G\u00e1is Smart tariff day, night and peak: \u20ac36.78\n8. Pinergy Standard Smart Tariff: \u20ac37.37\n9. Pinergy Family Time: \u20ac38.53\n10. SSE Airtricity Smart EV Charge: \u20ac40.02\n11. Energia EV Smart Drive: \u20ac40.84\n\nYour current plan comes 4th and cost \u20ac34.22 net. The cheapest plan, Electric Ireland Saver 16 %, would have saved you \u20ac9.37. Night Boost would have saved \u20ac8.85.\n\nI can request a switch if you'd like one.",
+     "failed": null,
+     "tool_calls": [
+      {
+       "name": "compare_tariffs",
+       "input": {
+        "site_id": "S02",
+        "month": "2026-09"
+       },
+       "is_error": false,
+       "rows": 11
+      }
+     ],
+     "api_calls": [
+      {
+       "stop_reason": "tool_use",
+       "input_tokens": 125,
+       "output_tokens": 78,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      },
+      {
+       "stop_reason": "end_turn",
+       "input_tokens": 1374,
+       "output_tokens": 363,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      }
+     ]
+    }
+   ],
+   "api_calls": 2,
+   "cache_read_on_later_calls": true,
+   "unused_responses": 0
+  },
+  {
+   "id": "t03_spread",
+   "category": "tariff",
+   "role": "researcher",
+   "site_id": null,
+   "passed": true,
+   "tool_sequence": {
+    "expected": [
+     "compare_tariffs"
+    ],
+    "actual": [
+     "compare_tariffs"
+    ],
+    "names_ok": true,
+    "match": true
+   },
+   "answer_ok": true,
+   "checks": [
+    {
+     "turn": 1,
+     "kind": "number",
+     "label": "most expensive minus cheapest, Sep 2026 (EUR)",
+     "expected": 83.9189,
+     "ok": true
+    }
+   ],
+   "state": [],
+   "failed_turns": [],
+   "turns": [
+    {
+     "turn": 1,
+     "user": "For site S01 in September 2026, what is the gap in net cost between the cheapest and the most expensive plan?",
+     "text": "For S01 in September 2026 (29 days in the data), the gap is \u20ac83.92 between the cheapest and the most expensive plan.\n\n- Cheapest: Electric Ireland Home Electric+ Standard Smart Tariff, Saver 16 % (`ei_sst`), at \u20ac90.96.\n- Most expensive: Energia EV Smart Drive (`energia_ev_smart_drive`), at \u20ac174.88.\n\nThe gap is \u20ac174.88 \u2212 \u20ac90.96.",
+     "failed": null,
+     "tool_calls": [
+      {
+       "name": "compare_tariffs",
+       "input": {
+        "site_id": "S01",
+        "month": "2026-09"
+       },
+       "is_error": false,
+       "rows": 11
+      }
+     ],
+     "api_calls": [
+      {
+       "stop_reason": "tool_use",
+       "input_tokens": 128,
+       "output_tokens": 78,
+       "cache_read_input_tokens": 0,
+       "cache_creation_input_tokens": 2546
+      },
+      {
+       "stop_reason": "end_turn",
+       "input_tokens": 1378,
+       "output_tokens": 155,
+       "cache_read_input_tokens": 2546,
+       "cache_creation_input_tokens": 0
+      }
+     ]
+    }
+   ],
+   "api_calls": 2,
+   "cache_read_on_later_calls": true,
+   "unused_responses": 0
+  },
+  {
+   "id": "t04_top_three",
+   "category": "tariff",
+   "role": "householder",
+   "site_id": "S01",
+   "passed": true,
+   "tool_sequence": {
+    "expected": [
+     "compare_tariffs"
+    ],
+    "actual": [
+     "compare_tariffs"
+    ],
+    "names_ok": true,
+    "match": true
+   },
+   "answer_ok": true,
+   "checks": [
+    {
+     "turn": 1,
+     "kind": "number",
+     "label": "saving of the cheapest plan (EUR)",
+     "expected": 48.1462,
+     "ok": true
+    },
+    {
+     "turn": 1,
+     "kind": "number",
+     "label": "saving of the second cheapest plan (EUR)",
+     "expected": 46.1924,
+     "ok": true
+    },
+    {
+     "turn": 1,
+     "kind": "number",
+     "label": "saving of the third cheapest plan (EUR)",
+     "expected": 2.0471,
+     "ok": true
+    }
+   ],
+   "state": [],
+   "failed_turns": [],
+   "turns": [
+    {
+     "turn": 1,
+     "user": "Which three plans would have saved me the most against my current plan in September 2026, and how much would each have saved?",
+     "text": "In September 2026 (29 days), your current plan was SSE Airtricity Smart Meter standard. It cost \u20ac139.11 net. The three plans that would have saved you the most are:\n\n1. **Electric Ireland Home Electric+ Standard Smart Tariff, Saver 16 %:** \u20ac90.96 net, saving **\u20ac48.15**.\n2. **Electric Ireland Home Electric+ Night Boost:** \u20ac92.91 net, saving **\u20ac46.19**.\n3. **Energia Electricity SMART Data (MCC12):** \u20ac137.06 net, saving **\u20ac2.05**.\n\nThe first two plans save far more than the third.",
+     "failed": null,
+     "tool_calls": [
+      {
+       "name": "compare_tariffs",
+       "input": {
+        "site_id": "S01",
+        "month": "2026-09"
+       },
+       "is_error": false,
+       "rows": 11
+      }
+     ],
+     "api_calls": [
+      {
+       "stop_reason": "tool_use",
+       "input_tokens": 125,
+       "output_tokens": 78,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      },
+      {
+       "stop_reason": "end_turn",
+       "input_tokens": 1375,
+       "output_tokens": 206,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      }
+     ]
+    }
+   ],
+   "api_calls": 2,
+   "cache_read_on_later_calls": true,
+   "unused_responses": 0
+  },
+  {
+   "id": "u01_day_import",
+   "category": "usage",
+   "role": "householder",
+   "site_id": "S01",
+   "passed": true,
+   "tool_sequence": {
+    "expected": [
+     "usage_by_period"
+    ],
+    "actual": [
+     "usage_by_period"
+    ],
+    "names_ok": true,
+    "match": true
+   },
+   "answer_ok": true,
+   "checks": [
+    {
+     "turn": 1,
+     "kind": "number",
+     "label": "grid import on 12 Aug 2026 (kWh)",
+     "expected": 33.7208,
+     "ok": true
+    }
+   ],
+   "state": [],
+   "failed_turns": [],
+   "turns": [
+    {
+     "turn": 1,
+     "user": "What was my total grid import for the day on 12 August 2026?",
+     "text": "Your total grid import on 12 August 2026 was 33.72 kWh. Most of your 39.86 kWh load that day was EV charging, at 29.27 kWh. The net cost for the day was \u20ac12.07.",
+     "failed": null,
+     "tool_calls": [
+      {
+       "name": "usage_by_period",
+       "input": {
+        "site_id": "S01",
+        "start_date": "2026-08-12",
+        "end_date": "2026-08-12",
+        "granularity": "day"
+       },
+       "is_error": false,
+       "rows": 1
+      }
+     ],
+     "api_calls": [
+      {
+       "stop_reason": "tool_use",
+       "input_tokens": 112,
+       "output_tokens": 132,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      },
+      {
+       "stop_reason": "end_turn",
+       "input_tokens": 626,
+       "output_tokens": 71,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      }
+     ]
+    }
+   ],
+   "api_calls": 2,
+   "cache_read_on_later_calls": true,
+   "unused_responses": 0
+  },
+  {
+   "id": "u02_month_pv",
+   "category": "usage",
+   "role": "householder",
+   "site_id": "S02",
+   "passed": true,
+   "tool_sequence": {
+    "expected": [
+     "usage_by_period"
+    ],
+    "actual": [
+     "usage_by_period"
+    ],
+    "names_ok": true,
+    "match": true
+   },
+   "answer_ok": true,
+   "checks": [
+    {
+     "turn": 1,
+     "kind": "number",
+     "label": "PV generation in Aug 2026 (kWh)",
+     "expected": 663.424,
+     "ok": true
+    }
+   ],
+   "state": [],
+   "failed_turns": [],
+   "turns": [
+    {
+     "turn": 1,
+     "user": "How much solar energy did my panels generate in August 2026? A monthly total is fine.",
+     "text": "Your panels generated 663.42 kWh in August 2026. The data covers all 31 days of the month.",
+     "failed": null,
+     "tool_calls": [
+      {
+       "name": "usage_by_period",
+       "input": {
+        "site_id": "S02",
+        "start_date": "2026-08-01",
+        "end_date": "2026-08-31",
+        "granularity": "month"
+       },
+       "is_error": false,
+       "rows": 1
+      }
+     ],
+     "api_calls": [
+      {
+       "stop_reason": "tool_use",
+       "input_tokens": 120,
+       "output_tokens": 132,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      },
+      {
+       "stop_reason": "end_turn",
+       "input_tokens": 631,
+       "output_tokens": 35,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      }
+     ]
+    }
+   ],
+   "api_calls": 2,
+   "cache_read_on_later_calls": true,
+   "unused_responses": 0
+  },
+  {
+   "id": "u03_half_hour_peak",
+   "category": "usage",
+   "role": "householder",
+   "site_id": "S01",
+   "passed": true,
+   "tool_sequence": {
+    "expected": [
+     "usage_by_period"
+    ],
+    "actual": [
+     "usage_by_period"
+    ],
+    "names_ok": true,
+    "match": true
+   },
+   "answer_ok": true,
+   "checks": [
+    {
+     "turn": 1,
+     "kind": "number",
+     "label": "largest half-hour import on 6 Aug 2026 (kWh)",
+     "expected": 3.8389,
+     "ok": true
+    }
+   ],
+   "state": [],
+   "failed_turns": [],
+   "turns": [
+    {
+     "turn": 1,
+     "user": "Look at my half-hourly grid import on 6 August 2026. Which half-hour had the highest import, and how much was it?",
+     "text": "The highest import on 6 August 2026 was **3.84 kWh** (3.839 as the tool returns it) in the half-hour starting **00:30**. It cost \u20ac1.13.\n\nMost of that import was EV charging at 3.70 kWh. The imports from 00:00 to 02:00 were almost as high, at 3.77 to 3.84 kWh per half-hour.",
+     "failed": null,
+     "tool_calls": [
+      {
+       "name": "usage_by_period",
+       "input": {
+        "site_id": "S01",
+        "start_date": "2026-08-06",
+        "end_date": "2026-08-06",
+        "granularity": "half_hour"
+       },
+       "is_error": false,
+       "rows": 48
+      }
+     ],
+     "api_calls": [
+      {
+       "stop_reason": "tool_use",
+       "input_tokens": 132,
+       "output_tokens": 135,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      },
+      {
+       "stop_reason": "end_turn",
+       "input_tokens": 7145,
+       "output_tokens": 171,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      }
+     ]
+    }
+   ],
+   "api_calls": 2,
+   "cache_read_on_later_calls": true,
+   "unused_responses": 0
+  },
+  {
+   "id": "u04_weekly_export",
+   "category": "usage",
+   "role": "researcher",
+   "site_id": null,
+   "passed": true,
+   "tool_sequence": {
+    "expected": [
+     "usage_by_period"
+    ],
+    "actual": [
+     "usage_by_period"
+    ],
+    "names_ok": true,
+    "match": true
+   },
+   "answer_ok": true,
+   "checks": [
+    {
+     "turn": 1,
+     "kind": "number",
+     "label": "S02 export, week of 7 Sep 2026 (kWh)",
+     "expected": 20.1433,
+     "ok": true
+    },
+    {
+     "turn": 1,
+     "kind": "number",
+     "label": "S02 export, week of 14 Sep 2026 (kWh)",
+     "expected": 10.0411,
+     "ok": true
+    }
+   ],
+   "state": [],
+   "failed_turns": [],
+   "turns": [
+    {
+     "turn": 1,
+     "user": "For site S02, give me the weekly totals of grid export for the two weeks starting Monday 7 September 2026.",
+     "text": "Two weeks starting Mon 7 Sep: 2026-09-07 to 2026-09-20.\nS02 grid export for the two weeks:\n\n- **Week starting Mon 7 Sep 2026 (7\u201313 Sep):** 20.143 kWh\n- **Week starting Mon 14 Sep 2026 (14\u201320 Sep):** 10.041 kWh\n\nThe total for the two weeks is 30.184 kWh.",
+     "failed": null,
+     "tool_calls": [
+      {
+       "name": "usage_by_period",
+       "input": {
+        "site_id": "S02",
+        "start_date": "2026-09-07",
+        "end_date": "2026-09-20",
+        "granularity": "week"
+       },
+       "is_error": false,
+       "rows": 2
+      }
+     ],
+     "api_calls": [
+      {
+       "stop_reason": "tool_use",
+       "input_tokens": 129,
+       "output_tokens": 167,
+       "cache_read_input_tokens": 2546,
+       "cache_creation_input_tokens": 0
+      },
+      {
+       "stop_reason": "end_turn",
+       "input_tokens": 802,
+       "output_tokens": 110,
+       "cache_read_input_tokens": 2546,
+       "cache_creation_input_tokens": 0
+      }
+     ]
+    }
+   ],
+   "api_calls": 2,
+   "cache_read_on_later_calls": true,
+   "unused_responses": 0
+  },
+  {
+   "id": "u05_month_load_ev",
+   "category": "usage",
+   "role": "householder",
+   "site_id": "S01",
+   "passed": true,
+   "tool_sequence": {
+    "expected": [
+     "usage_by_period"
+    ],
+    "actual": [
+     "usage_by_period"
+    ],
+    "names_ok": true,
+    "match": true
+   },
+   "answer_ok": true,
+   "checks": [
+    {
+     "turn": 1,
+     "kind": "number",
+     "label": "house load in Sep 2026 (kWh)",
+     "expected": 643.4165,
+     "ok": true
+    },
+    {
+     "turn": 1,
+     "kind": "number",
+     "label": "EV charging in Sep 2026 (kWh)",
+     "expected": 266.1225,
+     "ok": true
+    }
+   ],
+   "state": [],
+   "failed_turns": [],
+   "turns": [
+    {
+     "turn": 1,
+     "user": "What was my total house consumption in September 2026, and how much of it was EV charging?",
+     "text": "For September 2026, your house used 643.42 kWh in total. The data covers 1\u201329 September, so the month is only partly covered. EV charging was 266.12 kWh of that, which is about 41% of your consumption.",
+     "failed": null,
+     "tool_calls": [
+      {
+       "name": "usage_by_period",
+       "input": {
+        "site_id": "S01",
+        "start_date": "2026-09-01",
+        "end_date": "2026-09-29",
+        "granularity": "month"
+       },
+       "is_error": false,
+       "rows": 1
+      }
+     ],
+     "api_calls": [
+      {
+       "stop_reason": "tool_use",
+       "input_tokens": 118,
+       "output_tokens": 132,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      },
+      {
+       "stop_reason": "end_turn",
+       "input_tokens": 630,
+       "output_tokens": 71,
+       "cache_read_input_tokens": 2547,
+       "cache_creation_input_tokens": 0
+      }
+     ]
+    }
+   ],
+   "api_calls": 2,
+   "cache_read_on_later_calls": true,
+   "unused_responses": 0
+  },
+  {
+   "id": "u06_two_sites_day",
+   "category": "usage",
+   "role": "researcher",
+   "site_id": null,
+   "passed": true,
+   "tool_sequence": {
+    "expected": [
+     "usage_by_period",
+     "usage_by_period"
+    ],
+    "actual": [
+     "usage_by_period",
+     "usage_by_period"
+    ],
+    "names_ok": true,
+    "match": true
+   },
+   "answer_ok": true,
+   "checks": [
+    {
+     "turn": 1,
+     "kind": "number",
+     "label": "S01 import on 20 Sep 2026 (kWh)",
+     "expected": 15.68,
+     "ok": true
+    },
+    {
+     "turn": 1,
+     "kind": "number",
+     "label": "S02 import on 20 Sep 2026 (kWh)",
+     "expected": 3.4493,
+     "ok": true
+    }
+   ],
+   "state": [],
+   "failed_turns": [],
+   "turns": [
+    {
+     "turn": 1,
+     "user": "Compare the daily grid import of S01 and S02 on 20 September 2026.",
+     "text": "On 20 September 2026, S01 imported more from the grid than S02:\n\n- **S01:** imported 15.68 kWh. Its load was 24.464 kWh, including 9.486 kWh of EV charging, and its solar generation was 9.114 kWh.\n- **S02:** imported 3.449 kWh. Its load was 15.726 kWh with no EV charging, and its solar generation was 16.982 kWh.\n\nS01 imported 12.231 kWh more than S02 (15.68 \u2212 3.449). Neither site exported anything that day.",
+     "failed": null,
+     "tool_calls": [
+      {
+       "name": "usage_by_period",
+       "input": {
+        "site_id": "S01",
+        "start_date": "2026-09-20",
+        "end_date": "2026-09-20",
+        "granularity": "day"
+       },
+       "is_error": false,
+       "rows": 1
+      },
+      {
+       "name": "usage_by_period",
+       "input": {
+        "site_id": "S02",
+        "start_date": "2026-09-20",
+        "end_date": "2026-09-20",
+        "granularity": "day"
+       },
+       "is_error": false,
+       "rows": 1
+      }
+     ],
+     "api_calls": [
+      {
+       "stop_reason": "tool_use",
+       "input_tokens": 119,
+       "output_tokens": 261,
+       "cache_read_input_tokens": 2546,
+       "cache_creation_input_tokens": 0
+      },
+      {
+       "stop_reason": "end_turn",
+       "input_tokens": 1195,
+       "output_tokens": 181,
+       "cache_read_input_tokens": 2546,
+       "cache_creation_input_tokens": 0
+      }
+     ]
+    }
+   ],
+   "api_calls": 2,
+   "cache_read_on_later_calls": true,
+   "unused_responses": 0
+  }
+ ]
+}

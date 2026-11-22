@@ -1,0 +1,67 @@
+{
+ "per_model": {
+  "claude-haiku-5-5": {
+   "repeats": 3,
+   "queries": 72,
+   "api_calls": 135,
+   "latency_per_query_s": {
+    "median": 2.659,
+    "p95": 4.187
+   },
+   "latency_per_api_call_s": {
+    "median": 1.273,
+    "p95": 2.407
+   },
+   "latency_per_conversation_s": {
+    "median": 2.896,
+    "p95": 6.268
+   },
+   "cost_per_query_eur": {
+    "median": 0.000249,
+    "p95": 0.000547
+   },
+   "tokens": {
+    "input_tokens": 91637,
+    "output_tokens": 18096,
+    "cache_read_input_tokens": 336175,
+    "cache_creation_input_tokens": 7640
+   },
+   "cache_read_share_pct": 77.2,
+   "spend_eur": 0.020727,
+   "max_run_spend_eur": 0.007429
+  },
+  "claude-sonnet-5-5": {
+   "repeats": 3,
+   "queries": 72,
+   "api_calls": 135,
+   "latency_per_query_s": {
+    "median": 3.303,
+    "p95": 65.426
+   },
+   "latency_per_api_call_s": {
+    "median": 1.798,
+    "p95": 61.091
+   },
+   "latency_per_conversation_s": {
+    "median": 3.892,
+    "p95": 69.29
+   },
+   "cost_per_query_eur": {
+    "median": 0.004307,
+    "p95": 0.010737
+   },
+   "tokens": {
+    "input_tokens": 89900,
+    "output_tokens": 16676,
+    "cache_read_input_tokens": 333629,
+    "cache_creation_input_tokens": 10186
+   },
+   "cache_read_share_pct": 76.9,
+   "spend_eur": 0.372957,
+   "max_run_spend_eur": 0.13902
+  }
+ },
+ "measured_runs_spend_eur": 0.393684,
+ "ledger_total_eur": 0.771029,
+ "ledger_calls": 429
+}

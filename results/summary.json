@@ -1,0 +1,112 @@
+{
+ "rows": [
+  {
+   "model": "claude-sonnet-5-5",
+   "mode": "live",
+   "repeat": 1,
+   "passed": 20,
+   "tool_sequence_match_pct": 100.0,
+   "answer_accuracy_pct": 100.0,
+   "median_latency_s": 3.303,
+   "p95_latency_s": 66.212,
+   "median_cost_eur": 0.004568,
+   "cache_read_share_pct": 72.2,
+   "run_spend_eur": 0.13902
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "mode": "live",
+   "repeat": 2,
+   "passed": 20,
+   "tool_sequence_match_pct": 100.0,
+   "answer_accuracy_pct": 100.0,
+   "median_latency_s": 3.281,
+   "p95_latency_s": 4.915,
+   "median_cost_eur": 0.004307,
+   "cache_read_share_pct": 79.3,
+   "run_spend_eur": 0.117148
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "mode": "live",
+   "repeat": 3,
+   "passed": 20,
+   "tool_sequence_match_pct": 100.0,
+   "answer_accuracy_pct": 100.0,
+   "median_latency_s": 3.423,
+   "p95_latency_s": 100.875,
+   "median_cost_eur": 0.004254,
+   "cache_read_share_pct": 79.3,
+   "run_spend_eur": 0.116789
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "live",
+   "repeat": 1,
+   "passed": 19,
+   "tool_sequence_match_pct": 100.0,
+   "answer_accuracy_pct": 95.0,
+   "median_latency_s": 2.71,
+   "p95_latency_s": 4.262,
+   "median_cost_eur": 0.000262,
+   "cache_read_share_pct": 73.7,
+   "run_spend_eur": 0.007429
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "live",
+   "repeat": 2,
+   "passed": 19,
+   "tool_sequence_match_pct": 100.0,
+   "answer_accuracy_pct": 95.0,
+   "median_latency_s": 2.683,
+   "p95_latency_s": 4.079,
+   "median_cost_eur": 0.000256,
+   "cache_read_share_pct": 78.9,
+   "run_spend_eur": 0.006676
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "mode": "live",
+   "repeat": 3,
+   "passed": 19,
+   "tool_sequence_match_pct": 100.0,
+   "answer_accuracy_pct": 95.0,
+   "median_latency_s": 2.448,
+   "p95_latency_s": 3.926,
+   "median_cost_eur": 0.00024,
+   "cache_read_share_pct": 79.0,
+   "run_spend_eur": 0.006622
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "mode": "replay",
+   "repeat": 1,
+   "passed": 20,
+   "tool_sequence_match_pct": 100.0,
+   "answer_accuracy_pct": 100.0,
+   "median_latency_s": null,
+   "p95_latency_s": null,
+   "median_cost_eur": 0.0,
+   "cache_read_share_pct": 72.2,
+   "run_spend_eur": 0.0
+  }
+ ],
+ "acceptance": {
+  "replay_passed_of_20": 20,
+  "sonnet_live_passed_per_repeat": [
+   20,
+   20,
+   20
+  ],
+  "sonnet_tool_sequence_match_pct_per_repeat": [
+   100.0,
+   100.0,
+   100.0
+  ],
+  "sonnet_criterion_2_met": true,
+  "cache_read_on_later_calls_every_live_conversation": true,
+  "max_run_spend_eur": 0.13902
+ },
+ "prompt_version": "v2"
+}

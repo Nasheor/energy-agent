@@ -1,15 +1,15 @@
 {
  "id": "a04_all_anomalies",
  "model": "claude-sonnet-5-5",
- "run_id": "claude-sonnet-5-5-run1-20261122-140616",
- "prompt_version": "v1",
+ "run_id": "claude-sonnet-5-5-run1-20261122-143750",
+ "prompt_version": "v2",
  "responses": [
   {
-   "id": "msg_011ChJ6VfuZe4k5qWgmwaRY6",
+   "id": "msg_011ChJ8u8JvcWJCvxMD2tfNh",
    "container": null,
    "content": [
     {
-     "id": "toolu_01Mi42bpiKypRwwLuMNhWVsc",
+     "id": "toolu_01LZ2jELjG9UiXDSftuCF4VY",
      "caller": {
       "type": "direct"
      },
@@ -36,7 +36,7 @@
      "ephemeral_5m_input_tokens": 0
     },
     "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 2517,
+    "cache_read_input_tokens": 2546,
     "inference_geo": "global",
     "input_tokens": 140,
     "output_tokens": 109,
@@ -49,12 +49,12 @@
    }
   },
   {
-   "id": "msg_011ChJ6Vo5fhSRpQDpyJb2nv",
+   "id": "msg_011ChJ8uFajnvB1Uecvu7K6N",
    "container": null,
    "content": [
     {
      "citations": null,
-     "text": "Site S01 had 7 anomalies between 2026-08-01 and 2026-09-29:\n\n1. 2026-08-12: high import day, 33.72 kWh.\n2. 2026-08-26: data gap, 17:00\u201317:18 (18 minutes).\n3. 2026-08-31: high import day, 33.71 kWh.\n4. 2026-09-03: high import day, 30.78 kWh.\n5. 2026-09-08: data gap, 16:40\u201316:56 (16 minutes).\n6. 2026-09-09: high import day, 36.49 kWh.\n7. 2026-09-21: high import day, 36.52 kWh.\n\n**5 of the 7 were high-import days.** A day counts as high-import when its import is above 30.48 kWh, which is 3 times the median day of 10.16 kWh.\n\nThe highest daily import among them was **36.52 kWh, on 2026-09-21**.\n\nThe other two anomalies were data gaps. No other rules were triggered.",
+     "text": "S01 had 7 anomalies between 2026-08-01 and 2026-09-29:\n\n1. 2026-08-12: high import day, 33.721 kWh.\n2. 2026-08-26: data gap from 17:00 to 17:18 (18 minutes).\n3. 2026-08-31: high import day, 33.711 kWh.\n4. 2026-09-03: high import day, 30.777 kWh.\n5. 2026-09-08: data gap from 16:40 to 16:56 (16 minutes).\n6. 2026-09-09: high import day, 36.489 kWh.\n7. 2026-09-21: high import day, 36.52 kWh.\n\n**5 of the 7 were high-import days.** The threshold was 30.479 kWh, which is 3 times the median day of 10.16 kWh. The highest daily import was **36.52 kWh on 2026-09-21**.\n\nThe other 2 anomalies were data gaps. The zero-PV, export-at-low-battery and long-EV-session rules found nothing.",
      "type": "text"
     }
    ],
@@ -71,10 +71,10 @@
      "ephemeral_5m_input_tokens": 0
     },
     "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 2517,
+    "cache_read_input_tokens": 2546,
     "inference_geo": "global",
     "input_tokens": 942,
-    "output_tokens": 324,
+    "output_tokens": 336,
     "output_tokens_details": {
      "thinking_tokens": 0
     },
