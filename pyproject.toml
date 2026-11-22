@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "energy-agent"
+version = "0.1.0"
+description = "Tool-calling household energy assistant on the Anthropic SDK with scoped tools, memory, an approval gate and 20 scripted regression conversations"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Avinash Nagarajan" }]
+# hems-synth 0.1.0 is installed from the G00 checkout (pip install -e ../hems-synth), see README "How to run".
+dependencies = [
+  "anthropic==2.12.0",
+  "duckdb==2.0.0",
+  "pyarrow==26.0.0",
+  "pandas==3.1.0",
+  "numpy==2.5.4",
+  "pydantic==2.14.4",
+  "pyyaml==6.0.3",
+  "fastapi==0.162.0",
+  "uvicorn==0.54.0",
+  "httpx==0.28.1",
+  "hems-synth==0.1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "ruff==0.17.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 140

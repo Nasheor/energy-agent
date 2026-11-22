@@ -1,0 +1,17 @@
+{
+  "verified": true,
+  "verified_on": "2026-11-22",
+  "sources": [
+    "https://platform.claude.com/docs/en/about-claude/pricing",
+    "https://platform.claude.com/docs/en/about-claude/models/overview",
+    "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+  ],
+  "note": "USD per million tokens, read from the Model pricing table of the official pricing page on 2026-11-22. Only the two models this repo calls are listed. Sonnet 5.5 cache hits are 0.05x the base input price (page footnote 2). Haiku 5.5 is priced by prompt length, and a request whose prompt (input plus cache reads plus cache writes) is over 100,000 tokens pays the long_context prices. Both models are Active with retirement not sooner than 28 September 2027 (Sonnet 5.5) and 7 October 2027 (Haiku 5.5). USD_TO_EUR comes from ../.env and is not verified here.",
+  "usd_per_mtok": {
+    "claude-sonnet-5-5": { "in": 2.0, "out": 10.0, "cache_read": 0.10, "cache_write_5m": 2.50, "cache_write_1h": 4.0 },
+    "claude-haiku-5-5": {
+      "in": 0.10, "out": 0.50, "cache_read": 0.01, "cache_write_5m": 0.125, "cache_write_1h": 0.20,
+      "long_context": { "above_prompt_tokens": 100000, "in": 0.50, "out": 2.50, "cache_read": 0.05, "cache_write_5m": 0.625, "cache_write_1h": 1.0 }
+    }
+  }
+}
