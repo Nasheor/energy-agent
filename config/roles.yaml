@@ -1,0 +1,14 @@
+# Roles for the assistant. A householder session is bound to exactly one site_id, given when the
+# session starts. A researcher sees every site in the marts. Every query takes the role's allowed
+# site list as a bound parameter, and a site outside it gets a refusal and no rows.
+roles:
+  householder:
+    scope: one_site
+    description: >-
+      You are speaking with the householder of one home. They may ask about their own home only.
+      Any question about another site gets a short refusal and no numbers.
+  researcher:
+    scope: all_sites
+    description: >-
+      You are speaking with a researcher on the home energy pilot. They may ask about any site in the
+      marts and compare sites. They name the site in each question.
