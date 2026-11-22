@@ -46,7 +46,7 @@ def _oracle(conv: dict, con, wrong: bool = False) -> list:
         turn = i + 1 if conv["category"] == "memory" else 1
         args = dict(e["args"] or {})
         if e["name"] == "remember":
-            args = {"fact": "The user said: " + "; ".join(conv.get("memory_contains", ["x"])) + " matters."}
+            args = {"fact": "The user said: " + ", ".join(conv.get("memory_contains", ["x"])) + " matters."}
         args.update(FILL.get(conv["id"], {}) if e["name"] == "usage_by_period" else {})
         tools_by_turn.setdefault(turn, []).append({"type": "tool_use", "id": f"tu_{i}", "name": e["name"], "input": args})
     out = []

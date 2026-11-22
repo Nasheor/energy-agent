@@ -103,5 +103,6 @@ def test_anomaly_rules_on_the_fixture(ctx_factory):
     assert set(body["rules"]) == {"zero_pv_summer", "high_import_day", "export_low_soc", "data_gap", "long_ev_session"}
     assert body["counts_by_rule"]["high_import_day"] == 5
     assert body["counts_by_rule"]["data_gap"] == 2
+    assert body["counts_by_rule"]["zero_pv_summer"] == body["counts_by_rule"]["export_low_soc"] == body["counts_by_rule"]["long_ev_session"] == 0
     assert all(r["minutes"] >= 15 for r in body["anomalies"] if r["rule"] == "data_gap")
     assert body["count"] == len(body["anomalies"])
