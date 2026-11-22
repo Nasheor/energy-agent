@@ -1,0 +1,28 @@
+{
+ "assumptions": {
+  "conversations": 20,
+  "user_turns_per_run": 24,
+  "calls_per_turn": 3,
+  "uncached_input_per_call": 4000,
+  "output_per_call": 1000,
+  "repeats": 3
+ },
+ "models": {
+  "claude-sonnet-5-5": {
+   "prefix_tokens": 2596,
+   "calls_per_run": 72,
+   "per_run_eur": 1.3242,
+   "three_runs_eur": 3.9725
+  },
+  "claude-haiku-5-5": {
+   "prefix_tokens": 2596,
+   "calls_per_run": 72,
+   "per_run_eur": 0.0668,
+   "three_runs_eur": 0.2005
+  }
+ },
+ "total_eur": 4.173,
+ "stop_above_eur": 8.0,
+ "run_cap_eur": 2.0,
+ "within_limits": true
+}
