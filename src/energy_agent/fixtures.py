@@ -86,5 +86,5 @@ def build(out: Path = FIXTURE_DIR, force: bool = False) -> Path:
         con.close()
     shutil.rmtree(data)
     manifest = {"spec": SPEC, "rows": {**marts["rows"], "data_gaps": len(gaps_df), "ev_sessions": len(ev_df)}, "points": {k: v["points"] for k, v in gen["sites"].items()}}
-    (out / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8", newline="\n")
     return db

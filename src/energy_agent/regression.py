@@ -37,7 +37,7 @@ import yaml
 from . import costcap
 from .agent import PROMPT_VERSION, Agent
 from .approval import ActionStore, ApprovalRequired, apply_tariff_switch, scratch_copy, tariff_key
-from .data import Marts, make_scope
+from .data import FIXTURE_MARTS, Marts, make_scope
 from .memory import SessionMemory
 from .tools import ToolContext
 
@@ -47,6 +47,9 @@ CASSETTES = ROOT / "cassettes"
 RESULTS = ROOT / "results"
 RUNS = ROOT / "runs"
 TOLERANCE_PCT = 2.0
+# Script version 2 (22 Nov 2026, after Sonnet repeat 1): a02 accepts 2026-09-29 (last day in the data) as well
+# as 2026-09-30 for "September 2026". Version 1 accepted only 2026-09-30.
+SCRIPT_VERSION = 2
 NUMBER_RE = re.compile(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?")
 REASK_WORDS = ("battery", "capacity", "kwh", "how many", "how much", "size", "ev ")
 
@@ -100,11 +103,44 @@ def score_answers(conv: dict, turns: list[dict], con: duckdb.DuckDBPyConnection)
     return checks
 
 
+def _arg_ok(actual: Any, wanted: Any) -> bool:
+    """An expected argument is one value, or a list of accepted values (for example the last day of a month
+    or the last day in the data, which return the same rows)."""
+    if isinstance(wanted, list):
+        return str(actual) in [str(w) for w in wanted]
+    return str(actual) == str(wanted)
+
+
 def tool_sequence(conv: dict, calls: list[dict]) -> dict:
     expected = conv.get("expected_tools", [])
     names_ok = [c["name"] for c in calls] == [e["name"] for e in expected]
-    args_ok = names_ok and all(all(str(c["input"].get(k)) == str(v) for k, v in (e.get("args") or {}).items()) for c, e in zip(calls, expected))
+    args_ok = names_ok and all(all(_arg_ok(c["input"].get(k), v) for k, v in (e.get("args") or {}).items()) for c, e in zip(calls, expected))
     return {"expected": [e["name"] for e in expected], "actual": [c["name"] for c in calls], "names_ok": names_ok, "match": bool(names_ok and args_ok)}
+
+
+def rescore(result: dict, marts_path: Path | None = None) -> dict:
+    """Score a stored run again with the current conversation scripts, from its recorded tool calls and
+    answers. The state checks made during the run (memory, rows, approval) are kept as recorded."""
+    marts_path = Path(marts_path) if marts_path else FIXTURE_MARTS
+    scripts = {c["id"]: c for c in load_conversations()}
+    con = duckdb.connect(str(marts_path), read_only=True)
+    try:
+        for c in result["conversations"]:
+            conv = scripts[c["id"]]
+            calls = [x for t in c["turns"] for x in t["tool_calls"]]
+            c["tool_sequence"] = tool_sequence(conv, calls)
+            c["checks"] = score_answers(conv, c["turns"], con)
+            c["answer_ok"] = bool(all(x["ok"] for x in c["checks"]) and all(s["ok"] for s in c["state"]) and not c["failed_turns"])
+            c["passed"] = bool(c["tool_sequence"]["match"] and c["answer_ok"])
+    finally:
+        con.close()
+    rows = None
+    if result["mode"] == "live":
+        ledger = costcap.Ledger(result["run_id"])
+        rows = [r for r in ledger.rows() if r["run_id"] == result["run_id"]]
+    result["summary"] = summarise(result["conversations"], rows)
+    result["script_version"] = SCRIPT_VERSION
+    return result
 
 
 class _ReplayMessages:
@@ -284,6 +320,13 @@ def run_live(model: str, repeat: int, only: list[str] | None = None, write: bool
     convs_out = []
     cassette_dir = workdir / "cassettes"
     cassette_dir.mkdir(parents=True, exist_ok=True)
+    import logging
+
+    sdk_log = logging.FileHandler(workdir / "sdk.log", encoding="utf-8")
+    sdk_log.setFormatter(logging.Formatter("%(asctime)s %(name)s %(levelname)s %(message)s"))
+    sdk_logger = logging.getLogger("anthropic")
+    sdk_logger.setLevel(logging.INFO)
+    sdk_logger.addHandler(sdk_log)
     for conv in load_conversations():
         if only and conv["id"] not in only:
             continue
@@ -292,10 +335,12 @@ def run_live(model: str, repeat: int, only: list[str] | None = None, write: bool
             res = run_conversation(conv, client, model, marts_path, ledger, workdir, recorder=recorder)
         finally:
             (cassette_dir / f"{conv['id']}.json").write_text(
-                json.dumps({"id": conv["id"], "model": model, "run_id": run_id, "prompt_version": PROMPT_VERSION, "responses": recorder}, indent=1), encoding="utf-8"
+                json.dumps({"id": conv["id"], "model": model, "run_id": run_id, "prompt_version": PROMPT_VERSION, "responses": recorder}, indent=1), encoding="utf-8", newline="\n"
             )
         convs_out.append(res)
         print(f"{conv['id']}: {'pass' if res['passed'] else 'FAIL'} tools={res['tool_sequence']['actual']} spend so far €{ledger.run_total():.4f}", flush=True)
+    sdk_logger.removeHandler(sdk_log)
+    sdk_log.close()
     rows = [r for r in ledger.rows() if r["run_id"] == run_id]
     import anthropic
 
@@ -305,6 +350,8 @@ def run_live(model: str, repeat: int, only: list[str] | None = None, write: bool
         "repeat": repeat,
         "run_id": run_id,
         "prompt_version": PROMPT_VERSION,
+        "script_version": SCRIPT_VERSION,
+        "sdk_retries_logged": sum(1 for line in (workdir / "sdk.log").read_text(encoding="utf-8").splitlines() if "Retrying" in line),
         "sdk": f"anthropic {anthropic.__version__}",
         "marts": "tests/fixtures/marts/hems.duckdb (python -m energy_agent fixtures, seed 42)",
         "summary": summarise(convs_out, rows),
@@ -312,7 +359,7 @@ def run_live(model: str, repeat: int, only: list[str] | None = None, write: bool
     }
     if write and not only:
         RESULTS.mkdir(exist_ok=True)
-        (RESULTS / f"regression_{safe_model(model)}_run{repeat}.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+        (RESULTS / f"regression_{safe_model(model)}_run{repeat}.json").write_text(json.dumps(out, indent=1), encoding="utf-8", newline="\n")
     return out
 
 
@@ -360,14 +407,15 @@ def run_replay(marts_path: Path | None = None, write: bool = True) -> dict:
         "model": ",".join(sorted(models)),
         "cassettes_from": sorted({json.loads((CASSETTES / f"{c['id']}.json").read_text(encoding='utf-8'))["run_id"] for c in convs_out}),
         "prompt_version": PROMPT_VERSION,
+        "script_version": SCRIPT_VERSION,
         "summary": summary,
         "conversations": convs_out,
     }
     if write:
         RESULTS.mkdir(exist_ok=True)
-        (RESULTS / "regression_replay.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+        (RESULTS / "regression_replay.json").write_text(json.dumps(out, indent=1), encoding="utf-8", newline="\n")
         RUNS.mkdir(exist_ok=True)
-        (RUNS / "replay_timing.json").write_text(json.dumps(timing, indent=1), encoding="utf-8")
+        (RUNS / "replay_timing.json").write_text(json.dumps(timing, indent=1), encoding="utf-8", newline="\n")
     out["_requests"] = requests
     out["_timing"] = timing
     return out

@@ -47,7 +47,7 @@ class ActionStore:
 
     def _save(self, name: str, rows: list[dict]) -> None:
         self.root.mkdir(parents=True, exist_ok=True)
-        self._path(name).write_text(json.dumps(rows, indent=2), encoding="utf-8")
+        self._path(name).write_text(json.dumps(rows, indent=2), encoding="utf-8", newline="\n")
 
     def _next_id(self) -> str:
         n = sum(len(self.load(f)) for f in FILES)

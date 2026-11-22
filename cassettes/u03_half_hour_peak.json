@@ -1,0 +1,88 @@
+{
+ "id": "u03_half_hour_peak",
+ "model": "claude-sonnet-5-5",
+ "run_id": "claude-sonnet-5-5-run1-20261122-140616",
+ "prompt_version": "v1",
+ "responses": [
+  {
+   "id": "msg_011ChJ6a21eqPQ19VikbaNUe",
+   "container": null,
+   "content": [
+    {
+     "id": "toolu_01HKQXwRavq2CtZhApgk7JeJ",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "site_id": "S01",
+      "start_date": "2026-08-06",
+      "end_date": "2026-08-06",
+      "granularity": "half_hour"
+     },
+     "name": "usage_by_period",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ],
+   "diagnostics": null,
+   "model": "claude-sonnet-5-5",
+   "role": "assistant",
+   "stop_details": null,
+   "stop_reason": "tool_use",
+   "stop_sequence": null,
+   "type": "message",
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2518,
+    "inference_geo": "global",
+    "input_tokens": 132,
+    "output_tokens": 135,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+   }
+  },
+  {
+   "id": "msg_011ChJ6aBzgScp6Dfzj5FohR",
+   "container": null,
+   "content": [
+    {
+     "citations": null,
+     "text": "The half-hour starting at 00:30 on 6 August 2026 had the highest grid import, at 3.839 kWh. Several other half-hours that night were close behind. The 01:00 slot imported 3.836 kWh and the 01:30 slot imported 3.825 kWh.\n\nThe imports were high because the EV was charging at about 3.7 kWh per half-hour while the battery was at 5% charge.",
+     "type": "text"
+    }
+   ],
+   "diagnostics": null,
+   "model": "claude-sonnet-5-5",
+   "role": "assistant",
+   "stop_details": null,
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "type": "message",
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2518,
+    "inference_geo": "global",
+    "input_tokens": 7145,
+    "output_tokens": 134,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+   }
+  }
+ ]
+}

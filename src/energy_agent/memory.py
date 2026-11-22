@@ -59,7 +59,7 @@ class SessionMemory:
             raise MemoryRefused(f"memory already holds {MAX_FACTS} facts")
         facts.append(fact)
         self.root.mkdir(parents=True, exist_ok=True)
-        self.path.write_text(json.dumps({"session_id": self.session_id, "facts": facts}, indent=2), encoding="utf-8")
+        self.path.write_text(json.dumps({"session_id": self.session_id, "facts": facts}, indent=2), encoding="utf-8", newline="\n")
         return facts
 
     def clear(self) -> None:

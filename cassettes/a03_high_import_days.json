@@ -1,0 +1,87 @@
+{
+ "id": "a03_high_import_days",
+ "model": "claude-sonnet-5-5",
+ "run_id": "claude-sonnet-5-5-run1-20261122-140616",
+ "prompt_version": "v1",
+ "responses": [
+  {
+   "id": "msg_011ChJ6VMt6mJB7TEYcvPbUt",
+   "container": null,
+   "content": [
+    {
+     "id": "toolu_01KovMxLPtVApcjUU9SfPg6L",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "site_id": "S02",
+      "start_date": "2026-09-01",
+      "end_date": "2026-09-14"
+     },
+     "name": "list_anomalies",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ],
+   "diagnostics": null,
+   "model": "claude-sonnet-5-5",
+   "role": "assistant",
+   "stop_details": null,
+   "stop_reason": "tool_use",
+   "stop_sequence": null,
+   "type": "message",
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 2518
+    },
+    "cache_creation_input_tokens": 2518,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 121,
+    "output_tokens": 109,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+   }
+  },
+  {
+   "id": "msg_011ChJ6VXQqZxi1WvRSYmFkZ",
+   "container": null,
+   "content": [
+    {
+     "citations": null,
+     "text": "Your grid import was unusually high on 3 days between 1 and 14 September 2026:\n\n- **3 September:** 2.46 kWh imported.\n- **9 September:** 2.41 kWh imported.\n- **13 September:** 3.11 kWh imported.\n\nA day is flagged when its import is above three times your median day and at least 1 kWh. Your median day has 0.00 kWh of import, so the 1 kWh minimum set the threshold.",
+     "type": "text"
+    }
+   ],
+   "diagnostics": null,
+   "model": "claude-sonnet-5-5",
+   "role": "assistant",
+   "stop_details": null,
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "type": "message",
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2518,
+    "inference_geo": "global",
+    "input_tokens": 701,
+    "output_tokens": 147,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+   }
+  }
+ ]
+}

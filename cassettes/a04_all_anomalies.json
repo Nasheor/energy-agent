@@ -1,0 +1,87 @@
+{
+ "id": "a04_all_anomalies",
+ "model": "claude-sonnet-5-5",
+ "run_id": "claude-sonnet-5-5-run1-20261122-140616",
+ "prompt_version": "v1",
+ "responses": [
+  {
+   "id": "msg_011ChJ6VfuZe4k5qWgmwaRY6",
+   "container": null,
+   "content": [
+    {
+     "id": "toolu_01Mi42bpiKypRwwLuMNhWVsc",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "site_id": "S01",
+      "start_date": "2026-08-01",
+      "end_date": "2026-09-29"
+     },
+     "name": "list_anomalies",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ],
+   "diagnostics": null,
+   "model": "claude-sonnet-5-5",
+   "role": "assistant",
+   "stop_details": null,
+   "stop_reason": "tool_use",
+   "stop_sequence": null,
+   "type": "message",
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2517,
+    "inference_geo": "global",
+    "input_tokens": 140,
+    "output_tokens": 109,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+   }
+  },
+  {
+   "id": "msg_011ChJ6Vo5fhSRpQDpyJb2nv",
+   "container": null,
+   "content": [
+    {
+     "citations": null,
+     "text": "Site S01 had 7 anomalies between 2026-08-01 and 2026-09-29:\n\n1. 2026-08-12: high import day, 33.72 kWh.\n2. 2026-08-26: data gap, 17:00\u201317:18 (18 minutes).\n3. 2026-08-31: high import day, 33.71 kWh.\n4. 2026-09-03: high import day, 30.78 kWh.\n5. 2026-09-08: data gap, 16:40\u201316:56 (16 minutes).\n6. 2026-09-09: high import day, 36.49 kWh.\n7. 2026-09-21: high import day, 36.52 kWh.\n\n**5 of the 7 were high-import days.** A day counts as high-import when its import is above 30.48 kWh, which is 3 times the median day of 10.16 kWh.\n\nThe highest daily import among them was **36.52 kWh, on 2026-09-21**.\n\nThe other two anomalies were data gaps. No other rules were triggered.",
+     "type": "text"
+    }
+   ],
+   "diagnostics": null,
+   "model": "claude-sonnet-5-5",
+   "role": "assistant",
+   "stop_details": null,
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "type": "message",
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2517,
+    "inference_geo": "global",
+    "input_tokens": 942,
+    "output_tokens": 324,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+   }
+  }
+ ]
+}

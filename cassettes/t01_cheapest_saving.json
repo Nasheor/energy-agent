@@ -1,0 +1,86 @@
+{
+ "id": "t01_cheapest_saving",
+ "model": "claude-sonnet-5-5",
+ "run_id": "claude-sonnet-5-5-run1-20261122-140616",
+ "prompt_version": "v1",
+ "responses": [
+  {
+   "id": "msg_011ChJ6YLCj3vSsgPc32PDSJ",
+   "container": null,
+   "content": [
+    {
+     "id": "toolu_01CoKiJyB1yzXLch8fBqwZCM",
+     "caller": {
+      "type": "direct"
+     },
+     "input": {
+      "site_id": "S01",
+      "month": "2026-08"
+     },
+     "name": "compare_tariffs",
+     "type": "tool_use",
+     "toolset_name": null
+    }
+   ],
+   "diagnostics": null,
+   "model": "claude-sonnet-5-5",
+   "role": "assistant",
+   "stop_details": null,
+   "stop_reason": "tool_use",
+   "stop_sequence": null,
+   "type": "message",
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2518,
+    "inference_geo": "global",
+    "input_tokens": 128,
+    "output_tokens": 78,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+   }
+  },
+  {
+   "id": "msg_011ChJ6YUbWAa5LvPbEZdrQF",
+   "container": null,
+   "content": [
+    {
+     "citations": null,
+     "text": "In August 2026 the cheapest plan for you would have been Electric Ireland's Home Electric+ Standard Smart Tariff, Saver 16 % (`ei_sst`). It would have cost \u20ac61.07 net.\n\nYour current plan is SSE Airtricity Smart Meter standard, which cost \u20ac102.17 net. Switching would have saved you \u20ac41.11 for the month.\n\nElectric Ireland's Night Boost plan was a close second at \u20ac61.27, which would have saved \u20ac40.91.",
+     "type": "text"
+    }
+   ],
+   "diagnostics": null,
+   "model": "claude-sonnet-5-5",
+   "role": "assistant",
+   "stop_details": null,
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "type": "message",
+   "usage": {
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2518,
+    "inference_geo": "global",
+    "input_tokens": 1378,
+    "output_tokens": 161,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+   }
+  }
+ ]
+}

@@ -128,10 +128,10 @@ def smoke(live: bool = False) -> int:
             print("live check skipped: no ANTHROPIC_API_KEY")
     ok = s["passed"] == s["conversations"] == 20
     (RESULTS / "smoke.json").write_text(
-        json.dumps({"smoke_ok": "yes" if ok else "no", "replay_passed": s["passed"], "conversations": s["conversations"], "rows_in_table": len(summary["rows"])}, indent=1), encoding="utf-8"
+        json.dumps({"smoke_ok": "yes" if ok else "no", "replay_passed": s["passed"], "conversations": s["conversations"], "rows_in_table": len(summary["rows"])}, indent=1), encoding="utf-8", newline="\n"
     )
     (ROOT / "runs").mkdir(exist_ok=True)
-    (ROOT / "runs" / "smoke_timing.json").write_text(json.dumps({"fixtures_s": round(t1 - t0, 2), "replay_s": round(t2 - t1, 2), "total_s": round(time.perf_counter() - t0, 2)}), encoding="utf-8")
+    (ROOT / "runs" / "smoke_timing.json").write_text(json.dumps({"fixtures_s": round(t1 - t0, 2), "replay_s": round(t2 - t1, 2), "total_s": round(time.perf_counter() - t0, 2)}), encoding="utf-8", newline="\n")
     print(f"smoke {'ok' if ok else 'FAILED'} in {time.perf_counter() - t0:.1f} s")
     return 0 if ok else 1
 
@@ -161,6 +161,8 @@ def main(argv: list[str] | None = None) -> int:
     pc = sub.add_parser("promote-cassettes", help="copy a live run's recordings into cassettes/")
     pc.add_argument("run_id")
     sub.add_parser("report", help="rebuild results/summary.json, the README table and docs/demo.md")
+    rs = sub.add_parser("rescore", help="score a stored results file again with the current scripts")
+    rs.add_argument("path")
     s = sub.add_parser("smoke", help="replay all 20 conversations and regenerate results/")
     s.add_argument("--live", action="store_true")
     args = p.parse_args(argv)
@@ -180,6 +182,19 @@ def main(argv: list[str] | None = None) -> int:
         from .regression import promote_cassettes
 
         print(f"{promote_cassettes(args.run_id)} cassettes copied")
+        return 0
+    if args.cmd == "rescore":
+        from .regression import rescore
+
+        path = Path(args.path)
+        body = json.loads(path.read_text(encoding="utf-8"))
+        old = {k: body["summary"][k] for k in ("passed", "tool_sequence_match_pct", "answer_accuracy_pct", "failed")}
+        old_version = body.get("script_version", 1)
+        new = rescore(body)
+        if old_version != new["script_version"]:
+            new.setdefault("score_history", []).append({"script_version": old_version, **old})
+        path.write_text(json.dumps(new, indent=1), encoding="utf-8", newline="\n")
+        print(f"{path.name}: script v{old_version} {old['passed']} passed, v{new['script_version']} {new['summary']['passed']} passed")
         return 0
     if args.cmd == "report":
         from .report import build_all

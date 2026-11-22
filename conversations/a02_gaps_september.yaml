@@ -6,7 +6,7 @@ turns:
   - "Did site S01 have any data gaps in September 2026, and how many minutes long were they?"
 expected_tools:
   - name: list_anomalies
-    args: {site_id: S01, start_date: "2026-09-01", end_date: "2026-09-30"}
+    args: {site_id: S01, start_date: "2026-09-01", end_date: ["2026-09-29", "2026-09-30"]}
 expected:
   - turn: 1
     label: length of the September data gap (minutes)

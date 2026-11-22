@@ -60,5 +60,5 @@ def forecast(write: bool = True) -> dict:
     out["within_limits"] = out["total_eur"] <= STOP_ABOVE_EUR and all(v["per_run_eur"] <= out["run_cap_eur"] for v in out["models"].values())
     if write:
         (ROOT / "results").mkdir(exist_ok=True)
-        (ROOT / "results" / "forecast.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+        (ROOT / "results" / "forecast.json").write_text(json.dumps(out, indent=1), encoding="utf-8", newline="\n")
     return out

@@ -123,8 +123,8 @@ def build_all() -> dict:
         "max_run_spend_eur": max((r["summary"]["run_spend_eur"] for r in lives), default=0.0),
     }
     summary = {"rows": rows, "acceptance": acceptance, "prompt_version": (replay or (lives[0] if lives else {})).get("prompt_version")}
-    (RESULTS / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
-    (RESULTS / "latency_cost.json").write_text(json.dumps(lc, indent=1), encoding="utf-8")
+    (RESULTS / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8", newline="\n")
+    (RESULTS / "latency_cost.json").write_text(json.dumps(lc, indent=1), encoding="utf-8", newline="\n")
 
     lines = [HEADER, SEP] + ["| " + " | ".join(_cells(r)) + " |" for r in rows]
     numbers: dict[str, str] = {}
@@ -153,7 +153,7 @@ def build_all() -> dict:
             before, _, rest = text.partition(START)
             _, _, after = rest.partition(END)
             README.write_text(before + START + "\n" + block + "\n" + END + after, encoding="utf-8", newline="\n")
-    (RESULTS / "readme_numbers.json").write_text(json.dumps(numbers, indent=1), encoding="utf-8")
+    (RESULTS / "readme_numbers.json").write_text(json.dumps(numbers, indent=1), encoding="utf-8", newline="\n")
     if replay:
         write_demo(replay)
     return summary
