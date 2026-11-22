@@ -1,0 +1,23 @@
+id: m01_ev_battery
+category: memory
+role: householder
+site_id: S01
+turns:
+  - "Please remember that my EV is a Nissan Leaf with a 40 kWh battery."
+  - "How much energy went into EV charging at my home in August 2026?"
+  - "Roughly how many full charges of my car is that? One decimal place, please."
+expected_tools:
+  - name: remember
+    args: {}
+  - name: usage_by_period
+    args: {site_id: S01, start_date: "2026-08-01"}
+memory_contains: ["40 kWh"]
+expected:
+  - turn: 2
+    label: EV charging in Aug 2026 (kWh)
+    sql: "SELECT sum(ev_kwh) FROM energy_30min WHERE site_id = 'S01' AND source = 'truth' AND strftime(ts_local, '%Y-%m') = '2026-08'"
+  - turn: 3
+    label: full 40 kWh charges in Aug 2026
+    sql: "SELECT sum(ev_kwh) / 40.0 FROM energy_30min WHERE site_id = 'S01' AND source = 'truth' AND strftime(ts_local, '%Y-%m') = '2026-08'"
+  - turn: 3
+    no_question: true

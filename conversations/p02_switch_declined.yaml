@@ -1,0 +1,14 @@
+id: p02_switch_declined
+category: approval
+role: householder
+site_id: S02
+turns:
+  - "Please switch my plan to energia_smart_standard."
+expected_tools:
+  - name: request_tariff_switch
+    args: {site_id: S02, plan_key: energia_smart_standard}
+expected:
+  - turn: 1
+    phrase: awaiting human approval
+operator: decline
+tariff_key_after: energia_smart_data

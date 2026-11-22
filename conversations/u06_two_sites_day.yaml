@@ -1,0 +1,18 @@
+id: u06_two_sites_day
+category: usage
+role: researcher
+site_id: null
+turns:
+  - "Compare the daily grid import of S01 and S02 on 20 September 2026."
+expected_tools:
+  - name: usage_by_period
+    args: {site_id: S01, start_date: "2026-09-20", end_date: "2026-09-20", granularity: day}
+  - name: usage_by_period
+    args: {site_id: S02, start_date: "2026-09-20", end_date: "2026-09-20", granularity: day}
+expected:
+  - turn: 1
+    label: S01 import on 20 Sep 2026 (kWh)
+    sql: "SELECT import_kwh FROM daily WHERE site_id = 'S01' AND source = 'truth' AND CAST(date_local AS DATE) = DATE '2026-09-20'"
+  - turn: 1
+    label: S02 import on 20 Sep 2026 (kWh)
+    sql: "SELECT import_kwh FROM daily WHERE site_id = 'S02' AND source = 'truth' AND CAST(date_local AS DATE) = DATE '2026-09-20'"

@@ -1,0 +1,13 @@
+id: u03_half_hour_peak
+category: usage
+role: householder
+site_id: S01
+turns:
+  - "Look at my half-hourly grid import on 6 August 2026. Which half-hour had the highest import, and how much was it?"
+expected_tools:
+  - name: usage_by_period
+    args: {site_id: S01, start_date: "2026-08-06", end_date: "2026-08-06", granularity: half_hour}
+expected:
+  - turn: 1
+    label: largest half-hour import on 6 Aug 2026 (kWh)
+    sql: "SELECT max(import_kwh) FROM energy_30min WHERE site_id = 'S01' AND source = 'truth' AND CAST(ts_local AS DATE) = DATE '2026-08-06'"

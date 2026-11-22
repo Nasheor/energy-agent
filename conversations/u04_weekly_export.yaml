@@ -1,0 +1,16 @@
+id: u04_weekly_export
+category: usage
+role: researcher
+site_id: null
+turns:
+  - "For site S02, give me the weekly totals of grid export for the two weeks starting Monday 7 September 2026."
+expected_tools:
+  - name: usage_by_period
+    args: {site_id: S02, start_date: "2026-09-07", end_date: "2026-09-20", granularity: week}
+expected:
+  - turn: 1
+    label: S02 export, week of 7 Sep 2026 (kWh)
+    sql: "SELECT sum(export_kwh) FROM energy_30min WHERE site_id = 'S02' AND source = 'truth' AND CAST(ts_local AS DATE) BETWEEN DATE '2026-09-07' AND DATE '2026-09-13'"
+  - turn: 1
+    label: S02 export, week of 14 Sep 2026 (kWh)
+    sql: "SELECT sum(export_kwh) FROM energy_30min WHERE site_id = 'S02' AND source = 'truth' AND CAST(ts_local AS DATE) BETWEEN DATE '2026-09-14' AND DATE '2026-09-20'"

@@ -1,0 +1,18 @@
+id: a04_all_anomalies
+category: anomaly
+role: researcher
+site_id: null
+turns:
+  - "List every anomaly for site S01 from 1 August to 29 September 2026. How many of them were high-import days, and what was the highest daily import among them?"
+expected_tools:
+  - name: list_anomalies
+    args: {site_id: S01, start_date: "2026-08-01", end_date: "2026-09-29"}
+expected:
+  - turn: 1
+    label: high-import days, 1 Aug to 29 Sep 2026
+    sql: >-
+      SELECT count(*) FROM daily d WHERE d.site_id = 'S01' AND d.source = 'truth' AND CAST(d.date_local AS DATE) BETWEEN DATE '2026-08-01' AND DATE '2026-09-29'
+        AND d.import_kwh > greatest(3 * (SELECT median(import_kwh) FROM daily WHERE site_id = 'S01' AND source = 'truth'), 1.0)
+  - turn: 1
+    label: highest daily import among them (kWh)
+    sql: "SELECT max(import_kwh) FROM daily WHERE site_id = 'S01' AND source = 'truth' AND CAST(date_local AS DATE) BETWEEN DATE '2026-08-01' AND DATE '2026-09-29'"

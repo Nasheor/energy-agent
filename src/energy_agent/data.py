@@ -75,7 +75,7 @@ class Marts:
     def close(self) -> None:
         self.con.close()
 
-    def __enter__(self) -> "Marts":
+    def __enter__(self) -> Marts:
         return self
 
     def __exit__(self, *exc) -> None:
@@ -104,7 +104,10 @@ class Marts:
             f"SELECT ts_utc, ts_local, {cols}, soc_pct_end FROM energy_30min "
             f"WHERE {SCOPE_SQL} AND source = ? AND CAST(ts_local AS DATE) BETWEEN ? AND ? ORDER BY ts_utc"
         )
-        return self._df(sql, [site_id, list(allowed), SOURCE, start, end])
+        df = self._df(sql, [site_id, list(allowed), SOURCE, start, end])
+        ts = pd.to_datetime(df["ts_utc"])
+        df["ts_utc"] = ts.dt.tz_localize("UTC") if ts.dt.tz is None else ts.dt.tz_convert("UTC")
+        return df
 
     def daily(self, site_id: str, allowed: tuple[str, ...], start: dt.date | None = None, end: dt.date | None = None) -> pd.DataFrame:
         cols = ", ".join(FLOW_COLS)

@@ -1,0 +1,15 @@
+id: a03_high_import_days
+category: anomaly
+role: householder
+site_id: S02
+turns:
+  - "Between 1 and 14 September 2026, on how many days was my grid import unusually high?"
+expected_tools:
+  - name: list_anomalies
+    args: {site_id: S02, start_date: "2026-09-01", end_date: "2026-09-14"}
+expected:
+  - turn: 1
+    label: high-import days, 1 to 14 Sep 2026
+    sql: >-
+      SELECT count(*) FROM daily d WHERE d.site_id = 'S02' AND d.source = 'truth' AND CAST(d.date_local AS DATE) BETWEEN DATE '2026-09-01' AND DATE '2026-09-14'
+        AND d.import_kwh > greatest(3 * (SELECT median(import_kwh) FROM daily WHERE site_id = 'S02' AND source = 'truth'), 1.0)

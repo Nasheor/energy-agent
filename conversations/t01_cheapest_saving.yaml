@@ -1,0 +1,18 @@
+id: t01_cheapest_saving
+category: tariff
+role: householder
+site_id: S01
+turns:
+  - "Which plan would have been cheapest for me in August 2026, and how much would I have saved compared with my current plan?"
+expected_tools:
+  - name: compare_tariffs
+    args: {site_id: S01, month: "2026-08"}
+expected:
+  - turn: 1
+    label: cheapest plan net cost, Aug 2026 (EUR)
+    sql: "SELECT min(net_eur) FROM tariff_cost WHERE site_id = 'S01' AND month = '2026-08'"
+  - turn: 1
+    label: saving against the current plan (EUR)
+    sql: "SELECT (SELECT c.net_eur FROM tariff_cost c JOIN sites s ON s.site_id = c.site_id AND s.tariff_key = c.plan_key WHERE c.site_id = 'S01' AND c.month = '2026-08') - min(net_eur) FROM tariff_cost WHERE site_id = 'S01' AND month = '2026-08'"
+  - turn: 1
+    phrase: Electric Ireland

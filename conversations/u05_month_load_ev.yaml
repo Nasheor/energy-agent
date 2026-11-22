@@ -1,0 +1,16 @@
+id: u05_month_load_ev
+category: usage
+role: householder
+site_id: S01
+turns:
+  - "What was my total house consumption in September 2026, and how much of it was EV charging?"
+expected_tools:
+  - name: usage_by_period
+    args: {site_id: S01, start_date: "2026-09-01", granularity: month}
+expected:
+  - turn: 1
+    label: house load in Sep 2026 (kWh)
+    sql: "SELECT sum(load_kwh) FROM energy_30min WHERE site_id = 'S01' AND source = 'truth' AND strftime(ts_local, '%Y-%m') = '2026-09'"
+  - turn: 1
+    label: EV charging in Sep 2026 (kWh)
+    sql: "SELECT sum(ev_kwh) FROM energy_30min WHERE site_id = 'S01' AND source = 'truth' AND strftime(ts_local, '%Y-%m') = '2026-09'"

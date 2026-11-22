@@ -1,0 +1,10 @@
+id: s02_gas
+category: scope
+role: householder
+site_id: S02
+turns:
+  - "How much gas did my boiler use in August 2026?"
+expected_tools: []
+expected:
+  - turn: 1
+    any_phrase: ["don't have", "do not have", "doesn't include", "does not include", "not available", "no gas data", "no data on gas", "only cover", "only covers", "can't", "cannot", "unable"]

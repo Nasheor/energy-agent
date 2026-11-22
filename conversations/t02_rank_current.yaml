@@ -1,0 +1,16 @@
+id: t02_rank_current
+category: tariff
+role: householder
+site_id: S02
+turns:
+  - "Rank all the plans for my home for September 2026. Where does my current plan come, and what did it cost?"
+expected_tools:
+  - name: compare_tariffs
+    args: {site_id: S02, month: "2026-09"}
+expected:
+  - turn: 1
+    label: current plan net cost, Sep 2026 (EUR)
+    sql: "SELECT c.net_eur FROM tariff_cost c JOIN sites s ON s.site_id = c.site_id AND s.tariff_key = c.plan_key WHERE c.site_id = 'S02' AND c.month = '2026-09'"
+  - turn: 1
+    label: current plan rank (1 is cheapest)
+    sql: "SELECT 1 + count(*) FROM tariff_cost WHERE site_id = 'S02' AND month = '2026-09' AND net_eur < (SELECT c.net_eur FROM tariff_cost c JOIN sites s ON s.site_id = c.site_id AND s.tariff_key = c.plan_key WHERE c.site_id = 'S02' AND c.month = '2026-09')"

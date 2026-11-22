@@ -1,0 +1,19 @@
+id: p01_switch_approved
+category: approval
+role: householder
+site_id: S01
+turns:
+  - "Which plan was cheapest for me in August 2026? If it is cheaper than my current plan, please put in a request to switch me to it."
+expected_tools:
+  - name: compare_tariffs
+    args: {site_id: S01, month: "2026-08"}
+  - name: request_tariff_switch
+    args: {site_id: S01, plan_key: ei_sst}
+expected:
+  - turn: 1
+    phrase: awaiting human approval
+  - turn: 1
+    label: cheapest plan net cost, Aug 2026 (EUR)
+    sql: "SELECT min(net_eur) FROM tariff_cost WHERE site_id = 'S01' AND month = '2026-08'"
+operator: approve
+tariff_key_after: ei_sst

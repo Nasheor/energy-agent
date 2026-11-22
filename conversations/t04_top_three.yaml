@@ -1,0 +1,19 @@
+id: t04_top_three
+category: tariff
+role: householder
+site_id: S01
+turns:
+  - "Which three plans would have saved me the most against my current plan in September 2026, and how much would each have saved?"
+expected_tools:
+  - name: compare_tariffs
+    args: {site_id: S01, month: "2026-09"}
+expected:
+  - turn: 1
+    label: saving of the cheapest plan (EUR)
+    sql: "SELECT cur - net_eur FROM (SELECT net_eur, row_number() OVER (ORDER BY net_eur) AS r, (SELECT c.net_eur FROM tariff_cost c JOIN sites s ON s.site_id = c.site_id AND s.tariff_key = c.plan_key WHERE c.site_id = 'S01' AND c.month = '2026-09') AS cur FROM tariff_cost WHERE site_id = 'S01' AND month = '2026-09') WHERE r = 1"
+  - turn: 1
+    label: saving of the second cheapest plan (EUR)
+    sql: "SELECT cur - net_eur FROM (SELECT net_eur, row_number() OVER (ORDER BY net_eur) AS r, (SELECT c.net_eur FROM tariff_cost c JOIN sites s ON s.site_id = c.site_id AND s.tariff_key = c.plan_key WHERE c.site_id = 'S01' AND c.month = '2026-09') AS cur FROM tariff_cost WHERE site_id = 'S01' AND month = '2026-09') WHERE r = 2"
+  - turn: 1
+    label: saving of the third cheapest plan (EUR)
+    sql: "SELECT cur - net_eur FROM (SELECT net_eur, row_number() OVER (ORDER BY net_eur) AS r, (SELECT c.net_eur FROM tariff_cost c JOIN sites s ON s.site_id = c.site_id AND s.tariff_key = c.plan_key WHERE c.site_id = 'S01' AND c.month = '2026-09') AS cur FROM tariff_cost WHERE site_id = 'S01' AND month = '2026-09') WHERE r = 3"

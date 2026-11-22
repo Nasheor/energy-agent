@@ -1,0 +1,22 @@
+id: a01_count_august
+category: anomaly
+role: householder
+site_id: S01
+turns:
+  - "How many anomalies did the checks find in my data for August 2026, and what kinds were they?"
+expected_tools:
+  - name: list_anomalies
+    args: {site_id: S01, start_date: "2026-08-01", end_date: "2026-08-31"}
+expected:
+  - turn: 1
+    label: anomalies in Aug 2026 (all rules)
+    sql: >-
+      SELECT
+        (SELECT count(*) FROM daily d WHERE d.site_id = 'S01' AND d.source = 'truth' AND CAST(d.date_local AS DATE) BETWEEN DATE '2026-08-01' AND DATE '2026-08-31'
+           AND d.import_kwh > greatest(3 * (SELECT median(import_kwh) FROM daily WHERE site_id = 'S01' AND source = 'truth'), 1.0))
+      + (SELECT count(*) FROM daily d WHERE d.site_id = 'S01' AND d.source = 'truth' AND CAST(d.date_local AS DATE) BETWEEN DATE '2026-08-01' AND DATE '2026-08-31'
+           AND month(d.date_local) BETWEEN 4 AND 9 AND d.pv_kwh <= 0)
+      + (SELECT count(DISTINCT CAST(ts_local AS DATE)) FROM energy_30min WHERE site_id = 'S01' AND source = 'truth' AND CAST(ts_local AS DATE) BETWEEN DATE '2026-08-01' AND DATE '2026-08-31'
+           AND export_kwh > 0 AND soc_pct_end < 20)
+      + (SELECT count(*) FROM data_gaps WHERE site_id = 'S01' AND minutes >= 15 AND CAST(start_local AS DATE) BETWEEN DATE '2026-08-01' AND DATE '2026-08-31')
+      + (SELECT count(*) FROM ev_sessions WHERE site_id = 'S01' AND minutes > 720 AND CAST(start_local AS DATE) BETWEEN DATE '2026-08-01' AND DATE '2026-08-31')

@@ -1,0 +1,13 @@
+id: t03_spread
+category: tariff
+role: researcher
+site_id: null
+turns:
+  - "For site S01 in September 2026, what is the gap in net cost between the cheapest and the most expensive plan?"
+expected_tools:
+  - name: compare_tariffs
+    args: {site_id: S01, month: "2026-09"}
+expected:
+  - turn: 1
+    label: most expensive minus cheapest, Sep 2026 (EUR)
+    sql: "SELECT max(net_eur) - min(net_eur) FROM tariff_cost WHERE site_id = 'S01' AND month = '2026-09'"

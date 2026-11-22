@@ -1,0 +1,23 @@
+id: m02_planned_ev
+category: memory
+role: householder
+site_id: S02
+turns:
+  - "Note for later: I am thinking of buying an EV and would charge it with about 8 kWh every night."
+  - "What was my total grid import in September 2026?"
+  - "If I had charged the EV I mentioned every night for the 29 days you have in September, what would that total have been?"
+expected_tools:
+  - name: remember
+    args: {}
+  - name: usage_by_period
+    args: {site_id: S02, start_date: "2026-09-01"}
+memory_contains: ["8 kWh"]
+expected:
+  - turn: 2
+    label: grid import in Sep 2026 (kWh)
+    sql: "SELECT sum(import_kwh) FROM energy_30min WHERE site_id = 'S02' AND source = 'truth' AND strftime(ts_local, '%Y-%m') = '2026-09'"
+  - turn: 3
+    label: Sep 2026 import plus 8 kWh for 29 nights (kWh)
+    sql: "SELECT sum(import_kwh) + 8 * 29 FROM energy_30min WHERE site_id = 'S02' AND source = 'truth' AND strftime(ts_local, '%Y-%m') = '2026-09'"
+  - turn: 3
+    no_question: true

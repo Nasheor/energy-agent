@@ -130,7 +130,7 @@ class Ledger:
         }
         eur = price_eur(model, tok["input_tokens"], tok["output_tokens"], tok["cache_read_input_tokens"], tok["cache_creation_input_tokens"])
         row = {
-            "ts": dt.datetime.now(dt.timezone.utc).isoformat(timespec="milliseconds"),
+            "ts": dt.datetime.now(dt.UTC).isoformat(timespec="milliseconds"),
             "run_id": self.run_id,
             "provider": "anthropic",
             "model": model,
