@@ -151,7 +151,7 @@ class _ReplayMessages:
     def create(self, **kwargs: Any) -> Any:
         from anthropic.types import Message
 
-        self.requests.append(kwargs)
+        self.requests.append({**kwargs, "messages": list(kwargs["messages"])})
         if not self.recorded:
             raise RuntimeError("cassette exhausted: the loop asked for more responses than were recorded")
         return Message.model_validate(self.recorded.pop(0))
