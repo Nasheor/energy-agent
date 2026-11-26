@@ -68,10 +68,19 @@ Every tool has `"strict": true`, `"additionalProperties": false` and every prope
 
 Every paid call goes through `src/energy_agent/costcap.py`, which prices input, output, cache read and cache write tokens from `prices.json` at `USD_TO_EUR` from `../.env`, appends a line to `runs/spend.jsonl`, and refuses a call whose upper-bound cost would take the run past €2 or the repo past €10. Before the first measured run `python -m energy_agent forecast` counted the cached prefix with the free token-counting endpoint and forecast the six runs at well under the €8 stop (`results/forecast.json`). The measured spend per run is in the table and the ledger total is in the line under it. A test fails if any module other than `costcap.py` calls the provider (`tests/test_no_direct_client.py`).
 
+## Requirements
+
+- Python 3.11 or newer and git.
+- The commands below are written for Windows (`.venv\Scripts\`). On Linux or macOS use `.venv/bin/` instead.
+- Every dependency is pinned in `pyproject.toml`, and `requirements.lock` records the full resolved set.
+- A checkout of [hems-synth](https://github.com/Nasheor/hems-synth) next to this folder, because the fixture marts are built with its generator.
+- No key for the tests, the smoke run or `regress --mode replay`. They replay the recorded responses in `cassettes/`.
+- `ANTHROPIC_API_KEY` in a `.env` file in the parent folder for `chat` and `regress --mode live`. These calls are paid, and every one goes through the cost cap in `src/energy_agent/costcap.py`.
+
 ## How to run
 
 ```
-C:/Users/nagar/anaconda3/python.exe -m venv .venv
+python -m venv .venv
 .venv\Scripts\pip install -e ..\hems-synth
 .venv\Scripts\pip install -e .[dev]
 .venv\Scripts\python -m energy_agent fixtures
@@ -108,6 +117,33 @@ See `LICENCE_CHECK.md`. No real household data is used. The two sites are the ma
 * The anomaly rules are simple thresholds. On the 60 fixture days only the high-import and data-gap rules fire.
 * Number matching looks for the expected value anywhere in the answer, so an answer that quotes the right number with the wrong meaning would still pass the number check.
 
+## Repository layout
+
+| Path | What it holds |
+|---|---|
+| `src/energy_agent/agent.py` | The tool loop, written out by hand so the loop and the approval gate are visible |
+| `src/energy_agent/tools.py`, `data.py` | The tool schemas, the code that runs them and the role-scoped read-only access to the marts |
+| `src/energy_agent/memory.py`, `approval.py` | Session memory and the human approval gate |
+| `src/energy_agent/regression.py`, `report.py` | The regression runner in live and replay mode, and the results files with the README table |
+| `src/energy_agent/fixtures.py`, `forecast.py` | The fixture marts and the spend forecast made before the first paid call |
+| `src/energy_agent/costcap.py`, `prices.json` | The spend ledger, the caps and the token prices it uses |
+| `src/energy_agent/__main__.py` | The command line: `fixtures`, `smoke`, `chat`, `regress`, `approve`, `decline`, `apply`, `forecast`, `report`, `rescore`, `promote-cassettes` |
+| `conversations/` | The 20 scripted conversations with their expected tools and answers |
+| `cassettes/` | The recorded model responses that the replay mode feeds back |
+| `config/roles.yaml` | What each role may read |
+| `docs/demo.md` | Demo transcripts generated from a measured run |
+| `results/` | The JSON files behind every number in this README, with the superseded prompt v1 runs kept apart |
+| `tests/` | The test suite |
+| `LICENCE_CHECK.md` | Source, licence and permitted use of every outside input |
+
+## Tests
+
+`python -m pytest -q` needs no key. The suite covers the smoke run, the replay of all 20 conversations, tool scoping by role, the approval gate, memory across turns, the shape of each API call (fixed system and tools blocks, cache markers), a check that no module calls the provider outside the cost cap, the absence of key-like strings, and every number in this README against `results/*.json`.
+
 ## Licence
 
 MIT, Avinash Nagarajan.
+
+## Author
+
+Avinash Nagarajan ([github.com/Nasheor](https://github.com/Nasheor)). Questions and bug reports are welcome through the issue tracker of this repository.
